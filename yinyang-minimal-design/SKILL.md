@@ -1,24 +1,24 @@
 ---
 name: yinyang-minimal-design
-display_name: 阴阳极简设计理念
-display_name_en: Yin-Yang Minimalism
-description: 阴阳极简设计理念（Yin-Yang Minimalism）——以太极宇宙观为内核、以黑白灰毛玻璃为表层的设计哲学与完整设计系统。用于产品 UI、品牌视觉、平面与图像、海报、Figma 设计系统、shadcn/ui + Tailwind 前端实现、视频排版与字幕动效。当用户要求「高级感 / 极简 / 黑白灰 / 毛玻璃 / 苹果风 / 东方美学 / 克制 / 科技感」的视觉，或需要为一款产品建立视觉世界观、设计规范、配色与组件库、评审既有界面时使用。提供场-器-息三层结构、五行五律、八卦组件原型、可直接落地的设计 token、代码与验收清单。
-description_zh: 以太极宇宙观为内核、黑白灰毛玻璃为表层的设计哲学与设计系统。覆盖产品 UI、品牌视觉、平面与图像、Figma 设计系统、shadcn/ui 前端实现、视频排版。提供场-器-息三层结构、五行五律、八卦组件原型、可直接落地的设计 token 与验收清单。
+display_name: 太极数字极简主义的设计哲学理念
+display_name_en: Taiji Digital Minimalism
+description: 太极数字极简主义的设计哲学理念（Taiji Digital Minimalism）——以太极宇宙观为内核、以黑白灰毛玻璃为表层的设计哲学与完整设计系统。用于产品 UI、品牌视觉、平面与图像、海报、Figma 设计系统、shadcn/ui + Tailwind 前端实现、视频排版与字幕动效。当用户要求「高级感 / 极简 / 黑白灰 / 毛玻璃 / 苹果风 / 东方美学 / 克制 / 科技感」的视觉，或需要为一款产品建立视觉世界观、设计规范、配色与组件库、评审既有界面时使用。提供场-器-息三层结构、五行五律、八卦组件原型、可直接落地的设计 token、代码与验收清单。
+description_zh: 太极数字极简主义的设计哲学理念——以太极宇宙观为内核、黑白灰毛玻璃为表层的设计哲学与设计系统。覆盖产品 UI、品牌视觉、平面与图像、Figma 设计系统、shadcn/ui 前端实现、视频排版。提供场-器-息三层结构、五行五律、八卦组件原型、可直接落地的设计 token 与验收清单。
 description_en: A design philosophy and system rooted in the Taiji worldview, expressed through monochrome frosted glass. Covers product UI, brand identity, graphics, Figma design systems, shadcn/ui implementation, and video typography. Ships the Field-Vessel-Signal structure, Five Element laws, eight component archetypes, production-ready tokens, and a review checklist.
 examples_zh:
-  - "用阴阳极简设计一套登录页"
-  - "按阴阳极简评审这个界面的层级与配色"
+  - "用太极数字极简主义设计一套登录页"
+  - "按太极数字极简主义评审这个界面的层级与配色"
   - "给这个产品做一套黑白灰的品牌视觉"
 examples_en:
-  - "Design a login page in Yin-Yang Minimalism"
-  - "Review this interface against the Yin-Yang system"
+  - "Design a login page in Taiji Digital Minimalism"
+  - "Review this interface against the Taiji system"
   - "Build a monochrome brand identity for this product"
-version: 1.0.0
+version: 1.1.0
 author: 覃江扮
 agent_created: true
 ---
 
-# 阴阳极简设计理念 · Yin-Yang Minimalism
+# 太极数字极简主义的设计哲学理念 · Taiji Digital Minimalism
 
 > 用最少的元素，承载最大的系统感。
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""阴阳极简设计理念 · 命令行工具
-Yin-Yang Minimalism CLI · v1.0
+"""太极数字极简主义的设计哲学理念 · 命令行工具
+Taiji Digital Minimalism CLI · v1.0
 
 用法:
     python yinyang.py tokens --preset danhuo --out tokens.css
@@ -214,7 +214,7 @@ def derive_text_accent(accent: str, field: str, target: float = 4.5) -> str:
 def build_tokens(accent: str) -> dict:
     return {
         "meta": {
-            "system": "阴阳极简设计理念",
+            "system": "太极数字极简主义的设计哲学理念",
             "version": "1.0",
             "accent": accent.upper(),
             "scale": SCALE,
@@ -232,7 +232,7 @@ def build_tokens(accent: str) -> dict:
     }
 
 
-CSS_TEMPLATE = """/* 阴阳极简设计理念 · 由 yinyang.py 生成
+CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 yinyang.py 生成
    离火: {accent}   生成时间: {stamp}
    ------------------------------------------------------------
    纪律：项目内不得出现此文件之外的 hex 值。
@@ -618,7 +618,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         )
 
     # ---- 输出 ----
-    print("阴阳极简 · 合规扫描")
+    print("太极数字极简主义 · 合规扫描")
     print(f"路径 {os.path.abspath(args.path)}")
     print(f"文件 {file_count} · 跳过 {ignored} · 错误 {len(issues)} · 提示 {len(warnings)}\n")
 
@@ -652,7 +652,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="yinyang",
-        description="阴阳极简设计理念 · 命令行工具",
+        description="太极数字极简主义的设计哲学理念 · 命令行工具",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

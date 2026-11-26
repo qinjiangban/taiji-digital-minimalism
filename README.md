@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./logo.png" width="88" alt="阴阳极简" />
+  <img src="./logo.png" width="88" alt="太极数字极简主义" />
 </p>
 
-<h1 align="center">阴阳极简设计理念</h1>
+<h1 align="center">太极数字极简主义的设计哲学理念</h1>
 
 <p align="center">
   以太极宇宙观为内核，以黑白灰毛玻璃为表层。<br />
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip"><b>下载规范包 ↓</b></a>
-  &nbsp;·&nbsp; v1.0.0 &nbsp;·&nbsp; 159 KB &nbsp;·&nbsp; 无依赖
+  &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; 159 KB &nbsp;·&nbsp; 无依赖
 </p>
 
 ![预览](./preview.png)
@@ -92,7 +92,7 @@ python scripts/yinyang.py audit ./src --strict
 
 ## English
 
-**Yin-Yang Minimalism** — a design philosophy and system rooted in the Taiji worldview, expressed through monochrome frosted glass.
+**Taiji Digital Minimalism** — a design philosophy and system rooted in the Taiji worldview, expressed through monochrome frosted glass.
 
 It ships a Field–Vessel–Signal build order, five design laws mapped to the Five Elements, eight component archetypes mapped to the trigrams, dual-mode design tokens, a shadcn/ui + Tailwind v4 implementation, and a 25-point review checklist.
 
@@ -100,4 +100,4 @@ Watch it, copy the prompt, or paste `SKILL.md` into any model.
 
 ## 版本
 
-`v1.0.0` — 初始版本。改动记录见 commit 历史。
+`v1.1.0` — 更名为「太极数字极简主义的设计哲学理念」。改动记录见 commit 历史。

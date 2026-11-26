@@ -1,6 +1,6 @@
 /**
- * 阴阳极简设计理念 · React 组件
- * Yin-Yang Minimalism · v1.0
+ * 太极数字极简主义的设计哲学理念 · React 组件
+ * Taiji Digital Minimalism · v1.0
  *
  * 无外部依赖（不依赖 cn / clsx / next-themes），可直接放入任意 React 项目。
  * 需要 class 合并时，把 cx 换成项目里的 cn 即可。

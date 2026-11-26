@@ -1,0 +1,7 @@
+# 系统与编辑器
+.workbuddy/
+
+# 临时文件
+_*.png
+.DS_Store
+Thumbs.db
