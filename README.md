@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/raw/main/yinyang-minimal-design.zip"><b>下载规范包 ↓</b></a>
-  &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; 159 KB &nbsp;·&nbsp; 无依赖
+  <a href="https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/raw/main/taiji-digital-minimalism.zip"><b>下载规范包 ↓</b></a>
+  &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; 160 KB &nbsp;·&nbsp; 无依赖
 </p>
 
 ![预览](./preview.png)
@@ -47,15 +47,15 @@
 打开站点首页，点「复制提示词」，把那段安装指令发给能读写文件的助手——它会自己下载、解压、确认生效。
 
 **方式二 · 下载规范包**
-下载 `yinyang-minimal-design.zip`，导入到支持技能包的工具；或解压后放到你的技能目录。
+下载 `taiji-digital-minimalism.zip`，导入到支持技能包的工具；或解压后放到你的技能目录。
 
 **方式三 · 直接读**
-[`SKILL.md`](./yinyang-minimal-design/SKILL.md) 是完整规范，可直接作为上下文投喂。
+[`SKILL.md`](./taiji-digital-minimalism/SKILL.md) 是完整规范，可直接作为上下文投喂。
 
 ## 里面有什么
 
 ```
-yinyang-minimal-design/
+taiji-digital-minimalism/
 ├── SKILL.md                  技能定义：三层结构 / 五行五律 / 八卦原型 / 工作流
 ├── references/
 │   ├── 01-philosophy.md      宇宙观：为什么是太极
@@ -74,20 +74,20 @@ yinyang-minimal-design/
 │   ├── logo.png              品牌标 1:1
 │   └── showcase.html         全系统演示页
 └── scripts/
-    └── yinyang.py            tokens / contrast / audit
+    └── taiji.py            tokens / contrast / audit
 ```
 
 ## 三个命令
 
 ```bash
 # 生成双模 token，并输出对比度报告
-python scripts/yinyang.py tokens --preset danhuo --out tokens.css
+python scripts/taiji.py tokens --preset danhuo --out tokens.css
 
 # 校验任意前景/背景的对比度
-python scripts/yinyang.py contrast --fg "#A3A3A0" --bg "#08090A"
+python scripts/taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
 
 # 扫描项目违规：色相超预算 / 非法圆角 / 700+ 字重
-python scripts/yinyang.py audit ./src --strict
+python scripts/taiji.py audit ./src --strict
 ```
 
 ## English

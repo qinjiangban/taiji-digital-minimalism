@@ -3,11 +3,11 @@
 Taiji Digital Minimalism CLI · v1.0
 
 用法:
-    python yinyang.py tokens --preset danhuo --out tokens.css
-    python yinyang.py tokens --format json --out tokens.json
-    python yinyang.py contrast --fg "#A3A3A0" --bg "#08090A"
-    python yinyang.py audit ./src
-    python yinyang.py audit ./src --strict
+    python taiji.py tokens --preset danhuo --out tokens.css
+    python taiji.py tokens --format json --out tokens.json
+    python taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
+    python taiji.py audit ./src
+    python taiji.py audit ./src --strict
 
 子命令:
     tokens    生成双模设计 token（CSS 或 JSON），并输出对比度报告
@@ -232,7 +232,7 @@ def build_tokens(accent: str) -> dict:
     }
 
 
-CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 yinyang.py 生成
+CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 taiji.py 生成
    离火: {accent}   生成时间: {stamp}
    ------------------------------------------------------------
    纪律：项目内不得出现此文件之外的 hex 值。
@@ -240,68 +240,68 @@ CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 yinyan
 
 :root {{
   /* 场 */
-  --yy-field: {l_field};
+  --tj-field: {l_field};
   /* 器 */
-  --yy-vessel-1: {l_v1};
-  --yy-vessel-2: {l_v2};
-  --yy-vessel-3: {l_v3};
+  --tj-vessel-1: {l_v1};
+  --tj-vessel-2: {l_v2};
+  --tj-vessel-3: {l_v3};
   /* 墨 */
-  --yy-ink-1: {l_i1};
-  --yy-ink-2: {l_i2};
-  --yy-ink-3: {l_i3};
+  --tj-ink-1: {l_i1};
+  --tj-ink-2: {l_i2};
+  --tj-ink-3: {l_i3};
   /* 界 */
-  --yy-hairline: {l_hair};
-  --yy-hairline-strong: {l_hair_s};
+  --tj-hairline: {l_hair};
+  --tj-hairline-strong: {l_hair_s};
   /* 玻璃 */
-  --yy-glass: {l_glass};
-  --yy-glass-2: {l_glass2};
-  --yy-glass-3: {l_glass3};
+  --tj-glass: {l_glass};
+  --tj-glass-2: {l_glass2};
+  --tj-glass-3: {l_glass3};
   /* 离火 */
-  --yy-ember: {accent};
-  --yy-ember-text: {l_ember_text};
-  --yy-ember-6: color-mix(in oklab, var(--yy-ember) 6%, transparent);
-  --yy-ember-12: color-mix(in oklab, var(--yy-ember) 12%, transparent);
-  --yy-ember-45: color-mix(in oklab, var(--yy-ember) 45%, transparent);
+  --tj-ember: {accent};
+  --tj-ember-text: {l_ember_text};
+  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
+  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
+  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
 
   /* 影 · 全站唯一 */
-  --yy-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.10);
-  --yy-shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+  --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.10);
+  --tj-shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 
   /* 动 */
-  --yy-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --yy-dur-1: 120ms;
-  --yy-dur-2: 240ms;
-  --yy-dur-3: 480ms;
-  --yy-dur-breath: 4000ms;
+  --tj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tj-dur-1: 120ms;
+  --tj-dur-2: 240ms;
+  --tj-dur-3: 480ms;
+  --tj-dur-breath: 4000ms;
 
   /* 尺度 */
-  --yy-s-1: 4px;   --yy-s-2: 8px;   --yy-s-3: 12px;
-  --yy-s-4: 16px;  --yy-s-5: 24px;  --yy-s-6: 32px;
-  --yy-s-7: 48px;  --yy-s-8: 64px;  --yy-s-9: 96px;
-  --yy-s-10: 128px; --yy-s-11: 192px;
+  --tj-s-1: 4px;   --tj-s-2: 8px;   --tj-s-3: 12px;
+  --tj-s-4: 16px;  --tj-s-5: 24px;  --tj-s-6: 32px;
+  --tj-s-7: 48px;  --tj-s-8: 64px;  --tj-s-9: 96px;
+  --tj-s-10: 128px; --tj-s-11: 192px;
 
   /* 圆角 */
-  --yy-r-sm: 8px;  --yy-r-md: 12px; --yy-r-lg: 20px;
-  --yy-r-xl: 28px; --yy-r-full: 999px;
+  --tj-r-sm: 8px;  --tj-r-md: 12px; --tj-r-lg: 20px;
+  --tj-r-xl: 28px; --tj-r-full: 999px;
 
   color-scheme: light;
 }}
 
 .dark {{
-  --yy-field: {d_field};
-  --yy-vessel-1: {d_v1};
-  --yy-vessel-2: {d_v2};
-  --yy-vessel-3: {d_v3};
-  --yy-ink-1: {d_i1};
-  --yy-ink-2: {d_i2};
-  --yy-ink-3: {d_i3};
-  --yy-hairline: {d_hair};
-  --yy-hairline-strong: {d_hair_s};
-  --yy-glass: {d_glass};
-  --yy-glass-2: {d_glass2};
-  --yy-glass-3: {d_glass3};
-  --yy-ember-text: {d_ember_text};
-  --yy-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+  --tj-field: {d_field};
+  --tj-vessel-1: {d_v1};
+  --tj-vessel-2: {d_v2};
+  --tj-vessel-3: {d_v3};
+  --tj-ink-1: {d_i1};
+  --tj-ink-2: {d_i2};
+  --tj-ink-3: {d_i3};
+  --tj-hairline: {d_hair};
+  --tj-hairline-strong: {d_hair_s};
+  --tj-glass: {d_glass};
+  --tj-glass-2: {d_glass2};
+  --tj-glass-3: {d_glass3};
+  --tj-ember-text: {d_ember_text};
+  --tj-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 
   color-scheme: dark;
 }}
@@ -441,7 +441,7 @@ CODE_EXT = {".css", ".scss", ".sass", ".less", ".tsx", ".jsx", ".ts", ".js",
             ".html", ".htm", ".vue", ".svelte", ".astro"}
 
 # 在文件任意位置写这行，即可让该文件跳过扫描（用于演示页、示例代码）
-IGNORE_MARK = "yy-ignore-file"
+IGNORE_MARK = "tj-ignore-file"
 
 HEX_FIND = re.compile(r"#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b")
 RADIUS_CSS = re.compile(r"border-radius\s*:\s*([^;}\n]+)")
@@ -450,7 +450,7 @@ RADIUS_TW_NAMED = re.compile(r"rounded-(none|sm|md|lg|xl|2xl|3xl|full)\b")
 WEIGHT_CSS = re.compile(r"font-weight\s*:\s*(\d{3})")
 WEIGHT_TW = re.compile(r"\bfont-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b")
 BANNED = {
-    r"\bshadow-(?:sm|md|lg|xl|2xl)\b": "使用非系统阴影，应删除或改用 shadow-[var(--yy-shadow)]",
+    r"\bshadow-(?:sm|md|lg|xl|2xl)\b": "使用非系统阴影，应删除或改用 shadow-[var(--tj-shadow)]",
     r"\bbg-gradient-to-[trbl]{1,2}\b": "渐变底不在系统内，场应使用纯色 + 颗粒",
     r"\banimate-(?:bounce|spin|ping)\b": "禁用弹跳 / 旋转 / 扩散动效",
     r"\bfrom-(?:purple|violet|fuchsia|indigo|blue)-\d{3}\b": "紫蓝渐变属于反面清单",
@@ -529,7 +529,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
         except OSError:
             continue
 
-        # 文件级忽略：在文件任意位置写 yy-ignore-file 即可
+        # 文件级忽略：在文件任意位置写 tj-ignore-file 即可
         if IGNORE_MARK in text:
             ignored += 1
             continue
@@ -575,8 +575,8 @@ def cmd_audit(args: argparse.Namespace) -> int:
             if shadow and "text-shadow" not in low:
                 value = shadow.group(1)
                 if (
-                    "var(--yy-shadow" not in value
-                    and "var(--yy-ember" not in value
+                    "var(--tj-shadow" not in value
+                    and "var(--tj-ember" not in value
                     and "inset" not in value
                     and "none" not in value
                 ):
@@ -596,9 +596,9 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
     # ---- 非法圆角 ----
     allowed_radius_tokens = {"8px", "12px", "20px", "28px", "999px", "0", "0px",
-                             "inherit", "initial", "unset", "50%", "var(--yy-r-sm)",
-                             "var(--yy-r-md)", "var(--yy-r-lg)", "var(--yy-r-xl)",
-                             "var(--yy-r-full)"}
+                             "inherit", "initial", "unset", "50%", "var(--tj-r-sm)",
+                             "var(--tj-r-md)", "var(--tj-r-lg)", "var(--tj-r-xl)",
+                             "var(--tj-r-full)"}
     bad_radii = [r for r in radii if r not in allowed_radius_tokens and not r.startswith("var(")]
     if bad_radii:
         warnings.append(f"圆角不在五档内：{', '.join(sorted(bad_radii)[:12])}")
@@ -651,7 +651,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="yinyang",
+        prog="taiji",
         description="太极数字极简主义的设计哲学理念 · 命令行工具",
     )
     sub = parser.add_subparsers(dest="command", required=True)

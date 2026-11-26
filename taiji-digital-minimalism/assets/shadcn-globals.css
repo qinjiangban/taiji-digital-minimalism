@@ -13,45 +13,45 @@
 
 /* ============ 阳 · Light ============ */
 :root {
-  --yy-field: #f7f6f3;
-  --yy-vessel-1: #ffffff;
-  --yy-vessel-2: #fbfaf8;
-  --yy-vessel-3: #f1f0ec;
-  --yy-ink-1: #121316;
-  --yy-ink-2: #5c5d61;
-  --yy-ink-3: #6c6d71;
-  --yy-hairline: rgba(18, 19, 22, 0.07);
-  --yy-hairline-strong: rgba(18, 19, 22, 0.12);
-  --yy-glass: rgba(255, 255, 255, 0.62);
-  --yy-glass-2: rgba(255, 255, 255, 0.78);
-  --yy-glass-3: rgba(250, 250, 248, 0.86);
-  --yy-ember: #c4402c;
-  --yy-ember-6: color-mix(in oklab, var(--yy-ember) 6%, transparent);
-  --yy-ember-12: color-mix(in oklab, var(--yy-ember) 12%, transparent);
-  --yy-ember-45: color-mix(in oklab, var(--yy-ember) 45%, transparent);
-  /* 离火用于文字时的取值（标记用 --yy-ember 即可） */
-  --yy-ember-text: #c4402c;
-  --yy-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
+  --tj-field: #f7f6f3;
+  --tj-vessel-1: #ffffff;
+  --tj-vessel-2: #fbfaf8;
+  --tj-vessel-3: #f1f0ec;
+  --tj-ink-1: #121316;
+  --tj-ink-2: #5c5d61;
+  --tj-ink-3: #6c6d71;
+  --tj-hairline: rgba(18, 19, 22, 0.07);
+  --tj-hairline-strong: rgba(18, 19, 22, 0.12);
+  --tj-glass: rgba(255, 255, 255, 0.62);
+  --tj-glass-2: rgba(255, 255, 255, 0.78);
+  --tj-glass-3: rgba(250, 250, 248, 0.86);
+  --tj-ember: #c4402c;
+  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
+  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
+  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
+  /* 离火用于文字时的取值（标记用 --tj-ember 即可） */
+  --tj-ember-text: #c4402c;
+  --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
 
   /* shadcn 语义 */
-  --background: var(--yy-field);
-  --foreground: var(--yy-ink-1);
-  --card: var(--yy-vessel-1);
-  --card-foreground: var(--yy-ink-1);
-  --popover: var(--yy-vessel-1);
-  --popover-foreground: var(--yy-ink-1);
-  --primary: var(--yy-ink-1);
+  --background: var(--tj-field);
+  --foreground: var(--tj-ink-1);
+  --card: var(--tj-vessel-1);
+  --card-foreground: var(--tj-ink-1);
+  --popover: var(--tj-vessel-1);
+  --popover-foreground: var(--tj-ink-1);
+  --primary: var(--tj-ink-1);
   --primary-foreground: #fafaf8;
-  --secondary: var(--yy-vessel-3);
-  --secondary-foreground: var(--yy-ink-1);
-  --muted: var(--yy-vessel-2);
-  --muted-foreground: var(--yy-ink-3);
-  --accent: color-mix(in oklab, var(--yy-ink-1) 5%, transparent);
-  --accent-foreground: var(--yy-ink-1);
-  --destructive: var(--yy-ember);
-  --border: var(--yy-hairline);
-  --input: var(--yy-hairline);
-  --ring: var(--yy-ember-45);
+  --secondary: var(--tj-vessel-3);
+  --secondary-foreground: var(--tj-ink-1);
+  --muted: var(--tj-vessel-2);
+  --muted-foreground: var(--tj-ink-3);
+  --accent: color-mix(in oklab, var(--tj-ink-1) 5%, transparent);
+  --accent-foreground: var(--tj-ink-1);
+  --destructive: var(--tj-ember);
+  --border: var(--tj-hairline);
+  --input: var(--tj-hairline);
+  --ring: var(--tj-ember-45);
   --radius: 12px;
 
   color-scheme: light;
@@ -59,43 +59,43 @@
 
 /* ============ 阴 · Dark ============ */
 .dark {
-  --yy-field: #08090a;
-  --yy-vessel-1: #101113;
-  --yy-vessel-2: #17181b;
-  --yy-vessel-3: #1f2125;
-  --yy-ink-1: #f2f2f0;
-  --yy-ink-2: #a3a3a0;
-  --yy-ink-3: #80817c;
-  --yy-hairline: rgba(255, 255, 255, 0.08);
-  --yy-hairline-strong: rgba(255, 255, 255, 0.14);
-  --yy-glass: rgba(255, 255, 255, 0.045);
-  --yy-glass-2: rgba(22, 23, 26, 0.72);
-  --yy-glass-3: rgba(8, 9, 10, 0.8);
-  --yy-ember: #c4402c;
-  --yy-ember-6: color-mix(in oklab, var(--yy-ember) 6%, transparent);
-  --yy-ember-12: color-mix(in oklab, var(--yy-ember) 12%, transparent);
-  --yy-ember-45: color-mix(in oklab, var(--yy-ember) 45%, transparent);
-  --yy-ember-text: #ca5341;
-  --yy-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+  --tj-field: #08090a;
+  --tj-vessel-1: #101113;
+  --tj-vessel-2: #17181b;
+  --tj-vessel-3: #1f2125;
+  --tj-ink-1: #f2f2f0;
+  --tj-ink-2: #a3a3a0;
+  --tj-ink-3: #80817c;
+  --tj-hairline: rgba(255, 255, 255, 0.08);
+  --tj-hairline-strong: rgba(255, 255, 255, 0.14);
+  --tj-glass: rgba(255, 255, 255, 0.045);
+  --tj-glass-2: rgba(22, 23, 26, 0.72);
+  --tj-glass-3: rgba(8, 9, 10, 0.8);
+  --tj-ember: #c4402c;
+  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
+  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
+  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
+  --tj-ember-text: #ca5341;
+  --tj-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 
-  --background: var(--yy-field);
-  --foreground: var(--yy-ink-1);
-  --card: var(--yy-vessel-1);
-  --card-foreground: var(--yy-ink-1);
-  --popover: var(--yy-vessel-1);
-  --popover-foreground: var(--yy-ink-1);
-  --primary: var(--yy-ink-1);
+  --background: var(--tj-field);
+  --foreground: var(--tj-ink-1);
+  --card: var(--tj-vessel-1);
+  --card-foreground: var(--tj-ink-1);
+  --popover: var(--tj-vessel-1);
+  --popover-foreground: var(--tj-ink-1);
+  --primary: var(--tj-ink-1);
   --primary-foreground: #0a0b0c;
-  --secondary: var(--yy-vessel-3);
-  --secondary-foreground: var(--yy-ink-1);
-  --muted: var(--yy-vessel-2);
-  --muted-foreground: var(--yy-ink-3);
+  --secondary: var(--tj-vessel-3);
+  --secondary-foreground: var(--tj-ink-1);
+  --muted: var(--tj-vessel-2);
+  --muted-foreground: var(--tj-ink-3);
   --accent: rgba(255, 255, 255, 0.05);
-  --accent-foreground: var(--yy-ink-1);
-  --destructive: var(--yy-ember);
-  --border: var(--yy-hairline);
-  --input: var(--yy-hairline);
-  --ring: var(--yy-ember-45);
+  --accent-foreground: var(--tj-ink-1);
+  --destructive: var(--tj-ember);
+  --border: var(--tj-hairline);
+  --input: var(--tj-hairline);
+  --ring: var(--tj-ember-45);
   --radius: 12px;
 
   color-scheme: dark;
@@ -122,15 +122,15 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-yy-field: var(--yy-field);
-  --color-yy-vessel-1: var(--yy-vessel-1);
-  --color-yy-vessel-2: var(--yy-vessel-2);
-  --color-yy-vessel-3: var(--yy-vessel-3);
-  --color-yy-ink-1: var(--yy-ink-1);
-  --color-yy-ink-2: var(--yy-ink-2);
-  --color-yy-ink-3: var(--yy-ink-3);
-  --color-yy-ember: var(--yy-ember);
-  --color-yy-ember-text: var(--yy-ember-text);
+  --color-tj-field: var(--tj-field);
+  --color-tj-vessel-1: var(--tj-vessel-1);
+  --color-tj-vessel-2: var(--tj-vessel-2);
+  --color-tj-vessel-3: var(--tj-vessel-3);
+  --color-tj-ink-1: var(--tj-ink-1);
+  --color-tj-ink-2: var(--tj-ink-2);
+  --color-tj-ink-3: var(--tj-ink-3);
+  --color-tj-ember: var(--tj-ember);
+  --color-tj-ember-text: var(--tj-ember-text);
 
   /* 圆角五档：覆盖 shadcn 的 calc 链，避免出现 6/10px 这类非法值 */
   --radius-sm: 8px;
@@ -145,7 +145,7 @@
     monospace;
 
   --ease-tai: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-yy: var(--yy-shadow);
+  --shadow-yy: var(--tj-shadow);
   --blur-glass: 24px;
 }
 
@@ -175,8 +175,8 @@
   }
 
   ::selection {
-    background: var(--yy-ember-12);
-    color: var(--yy-ink-1);
+    background: var(--tj-ember-12);
+    color: var(--tj-ink-1);
   }
 
   ::-webkit-scrollbar {
@@ -187,7 +187,7 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--yy-hairline-strong);
+    background: var(--tj-hairline-strong);
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: content-box;
@@ -207,14 +207,14 @@
 /* ============ Components ============ */
 @layer components {
   /* 场 */
-  .yy-field {
+  .tj-field {
     position: relative;
     isolation: isolate;
-    background-color: var(--yy-field);
+    background-color: var(--tj-field);
     min-height: 100dvh;
   }
 
-  .yy-grain::after {
+  .tj-grain::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -224,22 +224,22 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode: overlay;
   }
-  .dark .yy-grain::after {
+  .dark .tj-grain::after {
     opacity: 0.035;
   }
-  .yy-grain > * {
+  .tj-grain > * {
     position: relative;
     z-index: 1;
   }
 
   /* 器：玻璃三档 */
-  .yy-glass-1 {
-    background: var(--yy-glass);
+  .tj-glass-1 {
+    background: var(--tj-glass);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid var(--yy-hairline);
+    border: 1px solid var(--tj-hairline);
   }
-  .yy-glass-1::before {
+  .tj-glass-1::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -247,34 +247,34 @@
     pointer-events: none;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
-  .yy-glass-2 {
-    background: var(--yy-glass-2);
+  .tj-glass-2 {
+    background: var(--tj-glass-2);
     -webkit-backdrop-filter: blur(40px) saturate(170%);
     backdrop-filter: blur(40px) saturate(170%);
-    border: 1px solid var(--yy-hairline);
-    box-shadow: var(--yy-shadow);
+    border: 1px solid var(--tj-hairline);
+    box-shadow: var(--tj-shadow);
   }
-  .yy-glass-3 {
-    background: var(--yy-glass-3);
+  .tj-glass-3 {
+    background: var(--tj-glass-3);
     -webkit-backdrop-filter: blur(64px) saturate(160%);
     backdrop-filter: blur(64px) saturate(160%);
-    border: 1px solid var(--yy-hairline);
+    border: 1px solid var(--tj-hairline);
   }
 
   /* 离火 */
-  .yy-ember-dot {
+  .tj-ember-dot {
     display: inline-block;
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: var(--yy-ember);
-    box-shadow: 0 0 16px var(--yy-ember-45);
-    animation: yy-breathe 4s ease-in-out infinite;
+    background: var(--tj-ember);
+    box-shadow: 0 0 16px var(--tj-ember-45);
+    animation: tj-breathe 4s ease-in-out infinite;
   }
-  .yy-ember-dot-static {
+  .tj-ember-dot-static {
     animation: none;
   }
-  @keyframes yy-breathe {
+  @keyframes tj-breathe {
     0%,
     100% {
       opacity: 0.55;

@@ -1,5 +1,5 @@
 ---
-name: yinyang-minimal-design
+name: taiji-digital-minimalism
 display_name: 太极数字极简主义的设计哲学理念
 display_name_en: Taiji Digital Minimalism
 description: 太极数字极简主义的设计哲学理念（Taiji Digital Minimalism）——以太极宇宙观为内核、以黑白灰毛玻璃为表层的设计哲学与完整设计系统。用于产品 UI、品牌视觉、平面与图像、海报、Figma 设计系统、shadcn/ui + Tailwind 前端实现、视频排版与字幕动效。当用户要求「高级感 / 极简 / 黑白灰 / 毛玻璃 / 苹果风 / 东方美学 / 克制 / 科技感」的视觉，或需要为一款产品建立视觉世界观、设计规范、配色与组件库、评审既有界面时使用。提供场-器-息三层结构、五行五律、八卦组件原型、可直接落地的设计 token、代码与验收清单。
@@ -120,7 +120,7 @@ agent_created: true
 | 离火 Ember | `#C4402C` 朱砂（可换 `#EA7411` 丹火 / `#35586E` 石青） | 同左 |
 | 离火·文字 | 朱砂作文字时须提亮到 `#CA5341` | 朱砂可直接用作文字 |
 
-> 离火有**两个**取值：`--yy-ember` 用于点、线、环等标记（不受文字对比度约束）；`--yy-ember-text` 用于文字（已保证 ≥4.5:1）。用错会导致文字读不清。
+> 离火有**两个**取值：`--tj-ember` 用于点、线、环等标记（不受文字对比度约束）；`--tj-ember-text` 用于文字（已保证 ≥4.5:1）。用错会导致文字读不清。
 
 **色相预算：全场最多 1 个色相（近中性不计）+ 1 个能量色。** 第三个色相出现即违规。
 
@@ -188,7 +188,7 @@ agent_created: true
 用脚本算，不靠眼睛：
 
 ```bash
-python scripts/yinyang.py contrast --fg "#A3A3A0" --bg "#08090A"
+python scripts/taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
 ```
 
 ### 第 6 步：过验收清单
@@ -220,7 +220,7 @@ python scripts/yinyang.py contrast --fg "#A3A3A0" --bg "#08090A"
 | `assets/taiji-mark.svg` | 负空间太极标，可直接作 Logo 基底 |
 | `assets/logo.png` / `logo-compact.png` | 品牌标 1:1；紧凑版用于 ≤48px 场景 |
 | `assets/showcase.html` | 全系统演示页，也可作商店预览图 |
-| `scripts/yinyang.py` | `tokens` 生成 token / `contrast` 校验对比度 / `audit` 扫描违规 |
+| `scripts/taiji.py` | `tokens` 生成 token / `contrast` 校验对比度 / `audit` 扫描违规 |
 
 ---
 

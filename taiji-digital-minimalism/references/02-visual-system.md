@@ -46,24 +46,24 @@
 
 | 变量 | 用途 | 是否受对比度约束 |
 |---|---|---|
-| `--yy-ember` | 点、线、环、图标、下划线等**标记** | 否。装饰性，可以低对比 |
-| `--yy-ember-text` | 文字、数字、关键词高亮 | 是。已推导至 ≥4.5:1 |
+| `--tj-ember` | 点、线、环、图标、下划线等**标记** | 否。装饰性，可以低对比 |
+| `--tj-ember-text` | 文字、数字、关键词高亮 | 是。已推导至 ≥4.5:1 |
 
-朱砂在阳场是 `#C4402C`（4.72:1，可直接作文字）；在阴场降为 3.91:1，作文字必须提亮为 `#CA5341`（4.58:1）。丹火在阳场仅 2.77:1，作文字必须压暗为 `#B2580D`。**用 `yinyang.py tokens` 生成时会自动算好。**
+朱砂在阳场是 `#C4402C`（4.72:1，可直接作文字）；在阴场降为 3.91:1，作文字必须提亮为 `#CA5341`（4.58:1）。丹火在阳场仅 2.77:1，作文字必须压暗为 `#B2580D`。**用 `taiji.py tokens` 生成时会自动算好。**
 
 派生用法：
 
 ```css
---yy-ember-6:  color-mix(in oklab, var(--yy-ember) 6%, transparent);   /* 悬停底 */
---yy-ember-12: color-mix(in oklab, var(--yy-ember) 12%, transparent);  /* 选中底 */
---yy-ember-45: color-mix(in oklab, var(--yy-ember) 45%, transparent);  /* focus ring */
---yy-ember-glow: 0 0 16px color-mix(in oklab, var(--yy-ember) 45%, transparent);
+--tj-ember-6:  color-mix(in oklab, var(--tj-ember) 6%, transparent);   /* 悬停底 */
+--tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);  /* 选中底 */
+--tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);  /* focus ring */
+--tj-ember-glow: 0 0 16px color-mix(in oklab, var(--tj-ember) 45%, transparent);
 ```
 
 离火允许的用法只有五种：
 1. 状态点（直径 4–6px）
 2. 焦点环（2px）
-3. 关键词高亮（文字级，必须用 `--yy-ember-text`）
+3. 关键词高亮（文字级，必须用 `--tj-ember-text`）
 4. 细线指示器（1–2px 宽，如当前标签下划线、进度条）
 5. 单个图标（≤24px）
 
@@ -175,29 +175,29 @@
 
 ```css
 /* Glass-1 · 乾：导航、侧栏、工具条 */
-.yy-glass-1 {
-  background: var(--yy-glass);
+.tj-glass-1 {
+  background: var(--tj-glass);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--yy-hairline);
+  border: 1px solid var(--tj-hairline);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); /* 顶部受光，仅阴场 */
 }
 
 /* Glass-2 · 兑：浮层、下拉、Popover */
-.yy-glass-2 {
-  background: var(--yy-glass-2);
+.tj-glass-2 {
+  background: var(--tj-glass-2);
   backdrop-filter: blur(40px) saturate(170%);
   -webkit-backdrop-filter: blur(40px) saturate(170%);
-  border: 1px solid var(--yy-hairline);
-  box-shadow: var(--yy-shadow);
+  border: 1px solid var(--tj-hairline);
+  box-shadow: var(--tj-shadow);
 }
 
 /* Glass-3 · 泽之大者：模态、全屏遮罩 */
-.yy-glass-3 {
-  background: var(--yy-glass-3);
+.tj-glass-3 {
+  background: var(--tj-glass-3);
   backdrop-filter: blur(64px) saturate(160%);
   -webkit-backdrop-filter: blur(64px) saturate(160%);
-  border: 1px solid var(--yy-hairline);
+  border: 1px solid var(--tj-hairline);
 }
 ```
 
@@ -205,14 +205,14 @@
 
 ```css
 :root {              /* 阳 */
-  --yy-glass:   rgba(255,255,255,0.62);
-  --yy-glass-2: rgba(255,255,255,0.78);
-  --yy-glass-3: rgba(250,250,248,0.86);
+  --tj-glass:   rgba(255,255,255,0.62);
+  --tj-glass-2: rgba(255,255,255,0.78);
+  --tj-glass-3: rgba(250,250,248,0.86);
 }
 .dark {              /* 阴 */
-  --yy-glass:   rgba(255,255,255,0.045);
-  --yy-glass-2: rgba(22,23,26,0.72);
-  --yy-glass-3: rgba(8,9,10,0.80);
+  --tj-glass:   rgba(255,255,255,0.045);
+  --tj-glass-2: rgba(22,23,26,0.72);
+  --tj-glass-3: rgba(8,9,10,0.80);
 }
 ```
 
@@ -232,13 +232,13 @@
 全站只有一条：
 
 ```css
---yy-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+--tj-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 ```
 
 阳场同一条，但把 alpha 降到 `0.10`，且 y 偏移降到 16px：
 
 ```css
-:root { --yy-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.10); }
+:root { --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.10); }
 ```
 
 阴影只属于「浮起来的器」。贴在页面里的卡片不加阴影，用明度差。
@@ -261,7 +261,7 @@
 场的质感靠颗粒，不靠渐变。
 
 ```css
-.yy-grain::after {
+.tj-grain::after {
   content: "";
   position: absolute; inset: 0;
   pointer-events: none;
@@ -324,11 +324,11 @@
 ### 7.4 呼吸动效（阳中之阴的实现）
 
 ```css
-@keyframes yy-breathe {
+@keyframes tj-breathe {
   0%, 100% { opacity: .55; transform: scale(1); }
   50%      { opacity: 1;   transform: scale(1.06); }
 }
-.yy-breathe { animation: yy-breathe 4s ease-in-out infinite; }
+.tj-breathe { animation: tj-breathe 4s ease-in-out infinite; }
 ```
 
 一个界面里，呼吸的点**最多一个**。多了就变成圣诞树。
@@ -352,7 +352,7 @@
 |---|---|
 | 正文对比度 | ≥ 4.5:1 |
 | 大字（≥24px 或 ≥19px/600） | ≥ 3:1 |
-| 焦点环 | 2px `--yy-ember-45` + 2px offset，永不 `outline: none` 了事 |
+| 焦点环 | 2px `--tj-ember-45` + 2px offset，永不 `outline: none` 了事 |
 | 点击区域 | ≥ 44×44px（移动）/ ≥ 32×32px（桌面） |
 | 状态传达 | 不只靠颜色，必须带图标或文案 |
 | 动效 | 遵循 `prefers-reduced-motion` |

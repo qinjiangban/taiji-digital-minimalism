@@ -1,0 +1,267 @@
+/* ============================================================
+   太极数字极简主义的设计哲学理念 · Design Tokens
+   Taiji Digital Minimalism · v1.0
+   ------------------------------------------------------------
+   用法：
+     1. 直接 <link rel="stylesheet" href="tokens.css">
+     2. 或把 :root / .dark 两段复制进项目
+     3. 深色模式：<html class="dark"> 或 <html data-theme="dark">
+   ------------------------------------------------------------
+   纪律：本项目内不得出现 token 之外的 hex 值。
+   ============================================================ */
+
+/* ---------- 阳 · Light ---------- */
+:root {
+  /* 场 Field */
+  --tj-field: #f7f6f3;
+
+  /* 器 Vessel */
+  --tj-vessel-1: #ffffff;
+  --tj-vessel-2: #fbfaf8;
+  --tj-vessel-3: #f1f0ec;
+
+  /* 墨 Ink */
+  --tj-ink-1: #121316;
+  --tj-ink-2: #5c5d61;
+  --tj-ink-3: #6c6d71;
+
+  /* 界 Hairline */
+  --tj-hairline: rgba(18, 19, 22, 0.07);
+  --tj-hairline-strong: rgba(18, 19, 22, 0.12);
+
+  /* 玻璃 Glass */
+  --tj-glass: rgba(255, 255, 255, 0.62);
+  --tj-glass-2: rgba(255, 255, 255, 0.78);
+  --tj-glass-3: rgba(250, 250, 248, 0.86);
+
+  /* 离火 Ember —— 同一次设计只能用一种预设 */
+  --tj-ember: #c4402c;
+  /* 用于文字时必须换用此值（标记用 --tj-ember 即可，不受对比度约束） */
+  --tj-ember-text: #c4402c;
+  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
+  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
+  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
+  --tj-ember-glow: 0 0 16px var(--tj-ember-45);
+
+  /* 影 Shadow —— 全站唯一 */
+  --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
+  --tj-shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+
+  /* 动 Motion */
+  --tj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tj-dur-1: 120ms;
+  --tj-dur-2: 240ms;
+  --tj-dur-3: 480ms;
+  --tj-dur-breath: 4000ms;
+
+  /* 尺度 Scale */
+  --tj-s-1: 4px;
+  --tj-s-2: 8px;
+  --tj-s-3: 12px;
+  --tj-s-4: 16px;
+  --tj-s-5: 24px;
+  --tj-s-6: 32px;
+  --tj-s-7: 48px;
+  --tj-s-8: 64px;
+  --tj-s-9: 96px;
+  --tj-s-10: 128px;
+  --tj-s-11: 192px;
+
+  /* 圆角 Radius */
+  --tj-r-sm: 8px;
+  --tj-r-md: 12px;
+  --tj-r-lg: 20px;
+  --tj-r-xl: 28px;
+  --tj-r-full: 999px;
+
+  /* 字体 Type */
+  --tj-font-sans: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC",
+    "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
+  --tj-font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace,
+    monospace;
+
+  /* 颗粒 Grain */
+  --tj-grain-opacity: 0.022;
+  --tj-grain-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+/* ---------- 阴 · Dark ---------- */
+.dark,
+[data-theme="dark"] {
+  --tj-field: #08090a;
+  --tj-vessel-1: #101113;
+  --tj-vessel-2: #17181b;
+  --tj-vessel-3: #1f2125;
+  --tj-ink-1: #f2f2f0;
+  --tj-ink-2: #a3a3a0;
+  --tj-ink-3: #80817c;
+  --tj-hairline: rgba(255, 255, 255, 0.08);
+  --tj-hairline-strong: rgba(255, 255, 255, 0.14);
+  --tj-glass: rgba(255, 255, 255, 0.045);
+  --tj-glass-2: rgba(22, 23, 26, 0.72);
+  --tj-glass-3: rgba(8, 9, 10, 0.8);
+  --tj-shadow: 0 16px 48px -16px rgba(0, 0, 0, 0.55);
+  --tj-shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+  --tj-grain-opacity: 0.035;
+  /* 朱砂在暗场做文字时对比度不足，提亮一档 */
+  --tj-ember-text: #ca5341;
+
+  color-scheme: dark;
+}
+
+/* ---------- 基础 ---------- */
+.yy {
+  background-color: var(--tj-field);
+  color: var(--tj-ink-1);
+  font-family: var(--tj-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.yy *,
+.yy *::before,
+.yy *::after {
+  box-sizing: border-box;
+}
+
+.yy ::selection {
+  background: var(--tj-ember-12);
+  color: var(--tj-ink-1);
+}
+
+/* ---------- 场 ---------- */
+.tj-field {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--tj-field);
+  min-height: 100dvh;
+}
+
+.tj-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--tj-grain-opacity);
+  background-image: var(--tj-grain-url);
+  mix-blend-mode: overlay;
+}
+
+.tj-grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 器 ---------- */
+.tj-glass-1,
+.tj-glass-2,
+.tj-glass-3 {
+  border: 1px solid var(--tj-hairline);
+}
+
+.tj-glass-1 {
+  background: var(--tj-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.tj-glass-2 {
+  background: var(--tj-glass-2);
+  -webkit-backdrop-filter: blur(40px) saturate(170%);
+  backdrop-filter: blur(40px) saturate(170%);
+  box-shadow: var(--tj-shadow-float);
+}
+
+.tj-glass-3 {
+  background: var(--tj-glass-3);
+  -webkit-backdrop-filter: blur(64px) saturate(160%);
+  backdrop-filter: blur(64px) saturate(160%);
+}
+
+.tj-card {
+  background: var(--tj-vessel-1);
+  border: 1px solid var(--tj-hairline);
+  border-radius: var(--tj-r-lg);
+}
+
+/* ---------- 息 ---------- */
+.tj-ink-1 { color: var(--tj-ink-1); }
+.tj-ink-2 { color: var(--tj-ink-2); }
+.tj-ink-3 { color: var(--tj-ink-3); }
+.tj-ember-text { color: var(--tj-ember); }
+
+.tj-mono {
+  font-family: var(--tj-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 离火 ---------- */
+.tj-ember-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--tj-r-full);
+  background: var(--tj-ember);
+  box-shadow: var(--tj-ember-glow);
+  animation: tj-breathe var(--tj-dur-breath) ease-in-out infinite;
+}
+
+.tj-ember-dot--static {
+  animation: none;
+}
+
+.tj-ember-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--tj-ember);
+}
+
+@keyframes tj-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- 焦点 ---------- */
+.yy :focus-visible {
+  outline: 2px solid var(--tj-ember-45);
+  outline-offset: 2px;
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .yy *,
+  .yy *::before,
+  .yy *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 印刷（破格条款：大面积黑需四色黑） ---------- */
+@media print {
+  .yy {
+    --tj-field: #ffffff;
+    --tj-ink-1: #000000;
+    --tj-ink-2: #333333;
+    --tj-ink-3: #666666;
+    --tj-hairline: rgba(0, 0, 0, 0.15);
+    --tj-shadow: none;
+    --tj-shadow-float: none;
+  }
+  .tj-grain::after { display: none; }
+}

@@ -29,7 +29,7 @@ export const Field = React.forwardRef<HTMLDivElement, FieldProps>(
   ({ className, grain = true, children, ...props }, ref) => (
     <div
       ref={ref}
-      className={cx("yy-field", grain && "yy-grain", className)}
+      className={cx("tj-field", grain && "tj-grain", className)}
       {...props}
     >
       {children}
@@ -60,14 +60,14 @@ export const Vessel = React.forwardRef<HTMLDivElement, VesselProps>(
       ref={ref}
       data-level={level}
       className={cx(
-        "rounded-[var(--yy-r-lg)] border border-[var(--yy-hairline)]",
+        "rounded-[var(--tj-r-lg)] border border-[var(--tj-hairline)]",
         glass
-          ? `yy-glass-${glassTier} relative`
+          ? `tj-glass-${glassTier} relative`
           : level === 1
-            ? "bg-[var(--yy-vessel-1)]"
+            ? "bg-[var(--tj-vessel-1)]"
             : level === 2
-              ? "bg-[var(--yy-vessel-2)]"
-              : "bg-[var(--yy-vessel-3)]",
+              ? "bg-[var(--tj-vessel-2)]"
+              : "bg-[var(--tj-vessel-3)]",
         className
       )}
       {...props}
@@ -101,14 +101,14 @@ export function EmberDot({
       aria-hidden
       className={cx(
         "inline-block shrink-0 rounded-full",
-        breathe && "yy-ember-dot",
+        breathe && "tj-ember-dot",
         className
       )}
       style={{
         width: size,
         height: size,
-        background: "var(--yy-ember)",
-        boxShadow: "0 0 16px var(--yy-ember-45)",
+        background: "var(--tj-ember)",
+        boxShadow: "0 0 16px var(--tj-ember-45)",
         ...style,
       }}
       {...props}
@@ -158,7 +158,7 @@ export function YinYangToggle({
       root.classList.toggle("dark", next === "dark");
       root.dataset.theme = next;
       try {
-        localStorage.setItem("yy-theme", next);
+        localStorage.setItem("tj-theme", next);
       } catch {
         /* 隐私模式忽略 */
       }
@@ -176,9 +176,9 @@ export function YinYangToggle({
       aria-pressed={isDark}
       className={cx(
         "relative grid size-9 place-items-center rounded-full",
-        "border border-[var(--yy-hairline)]",
+        "border border-[var(--tj-hairline)]",
         "transition-colors duration-[120ms]",
-        "hover:bg-[var(--yy-glass)]",
+        "hover:bg-[var(--tj-glass)]",
         className
       )}
       {...props}
@@ -187,14 +187,14 @@ export function YinYangToggle({
       <span
         aria-hidden
         className="block size-4 rounded-full border"
-        style={{ borderColor: "var(--yy-ink-2)" }}
+        style={{ borderColor: "var(--tj-ink-2)" }}
       >
         {/* 内点：明场在左，暗场在右 */}
         <span
           aria-hidden
           className="block size-1.5 rounded-full transition-transform duration-[240ms]"
           style={{
-            background: "var(--yy-ink-1)",
+            background: "var(--tj-ink-1)",
             transform: isDark ? "translate(9px, 9px)" : "translate(1px, 9px)",
             transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
           }}
@@ -215,7 +215,7 @@ export function SpecimenCard() {
         <EmberDot />
         <span
           className="text-[12px] font-medium uppercase"
-          style={{ letterSpacing: "0.08em", color: "var(--yy-ink-3)" }}
+          style={{ letterSpacing: "0.08em", color: "var(--tj-ink-3)" }}
         >
           进行中
         </span>
@@ -230,26 +230,26 @@ export function SpecimenCard() {
 
       <p
         className="mt-2 text-[15px]"
-        style={{ lineHeight: 1.5, color: "var(--yy-ink-2)" }}
+        style={{ lineHeight: 1.5, color: "var(--tj-ink-2)" }}
       >
         先立场，后造器，再发息。装饰全部消失之后，留下的一像素就必须负责。
       </p>
 
       <div className="mt-6 flex gap-3">
         <button
-          className="h-10 rounded-[var(--yy-r-sm)] px-4 text-[15px] font-medium transition-opacity duration-[120ms] hover:opacity-90 active:scale-[.985]"
+          className="h-10 rounded-[var(--tj-r-sm)] px-4 text-[15px] font-medium transition-opacity duration-[120ms] hover:opacity-90 active:scale-[.985]"
           style={{
-            background: "var(--yy-ink-1)",
-            color: "var(--yy-vessel-1)",
+            background: "var(--tj-ink-1)",
+            color: "var(--tj-vessel-1)",
           }}
         >
           开始
         </button>
         <button
-          className="h-10 rounded-[var(--yy-r-sm)] border px-4 text-[15px] transition-colors duration-[120ms]"
+          className="h-10 rounded-[var(--tj-r-sm)] border px-4 text-[15px] transition-colors duration-[120ms]"
           style={{
-            borderColor: "var(--yy-hairline)",
-            color: "var(--yy-ink-2)",
+            borderColor: "var(--tj-hairline)",
+            color: "var(--tj-ink-2)",
           }}
         >
           稍后
