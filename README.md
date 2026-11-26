@@ -113,8 +113,9 @@ https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download
 
 ```bash
 # 1. 改 SKILL.md 里的 version
-# 2. 打同名标签并推送
-git tag v1.0.1 && git push origin v1.0.1
+# 2. 用同一个值打标签并推送，避免手抄出错
+VERSION=$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md | sed 's/version:[[:space:]]*//' | tr -d '')
+git tag "v$VERSION" && git push origin "v$VERSION"
 ```
 
 标签推上去后，Actions 自动校验标签与 `version` 是否一致 → 打包 → 创建 Release（附 `SHA256SUMS.txt`）。
