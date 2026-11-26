@@ -18,7 +18,7 @@ jobs:
       - name: 读取 SKILL.md 中的版本号
         id: meta
         run: |
-          ver="$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md | sed 's/^version:[[:space:]]*//')"
+          ver="$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md             | sed 's/^version:[[:space:]]*//' | tr -d '' | xargs)"
           echo "version=$ver" >> "$GITHUB_OUTPUT"
           echo "标签 ${GITHUB_REF_NAME} · SKILL.md v$ver"
 
