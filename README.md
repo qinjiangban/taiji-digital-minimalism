@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/raw/main/taiji-digital-minimalism.zip"><b>下载规范包 ↓</b></a>
+  <a href="https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/releases/latest/download/taiji-digital-minimalism.zip"><b>下载规范包 ↓</b></a>
   &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; 160 KB &nbsp;·&nbsp; 无依赖
 </p>
 
@@ -98,6 +98,21 @@ It ships a Field–Vessel–Signal build order, five design laws mapped to the F
 
 Watch it, copy the prompt, or paste `SKILL.md` into any model.
 
-## 版本
+## 版本管理
 
-`v1.1.0` — 更名为「太极数字极简主义的设计哲学理念」。改动记录见 commit 历史。
+当前 `v1.1.0`。历史版本都在 [Releases](https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/releases)，每次发版附带
+`taiji-digital-minimalism.zip` 和 `SHA256SUMS.txt`。
+
+仓库里只放源码，不放 zip——安装包统一由 Release 产出。
+
+**下载地址永远指向最新版：**
+
+```
+https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/releases/latest/download/taiji-digital-minimalism.zip
+```
+
+**发新版本：**
+
+1. 改 `taiji-digital-minimalism/SKILL.md` 里的 `version`
+2. 提交后打标签并推送：`git tag v1.1.1 && git push origin v1.1.1`
+3. GitHub Actions 自动打包、校验标签与版本号一致、创建 Release

@@ -1,0 +1,47 @@
+name: Release
+
+# 打 tag 即发版：推送 v1.1.0 这样的标签，自动打包技能目录并创建 Release。
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 读取 SKILL.md 中的版本号
+        id: meta
+        run: |
+          ver="$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md | sed 's/^version:[[:space:]]*//')"
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "标签 ${GITHUB_REF_NAME} · SKILL.md v$ver"
+
+      - name: 校验标签与版本号一致
+        run: |
+          if [ "v${{ steps.meta.outputs.version }}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::SKILL.md 里的版本是 v${{ steps.meta.outputs.version }}，标签是 ${GITHUB_REF_NAME}，两者必须一致。"
+            exit 1
+          fi
+
+      - name: 打包
+        run: |
+          zip -r taiji-digital-minimalism.zip taiji-digital-minimalism \
+            -x "*.DS_Store" -x "*__pycache__*" -x "*.pyc"
+          sha256sum taiji-digital-minimalism.zip | tee SHA256SUMS.txt
+          unzip -l taiji-digital-minimalism.zip | tail -3
+
+      - name: 创建 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            taiji-digital-minimalism.zip SHA256SUMS.txt \
+            --title "太极数字极简主义的设计哲学理念 ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag
