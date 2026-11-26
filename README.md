@@ -16,6 +16,9 @@
 
 ![预览](./preview.png)
 
+> 预览页：[`index.html`](./index.html)。开启 GitHub Pages（main / root）后可直接访问，
+> 也可把 `index.html` 放到任意静态托管。
+
 ---
 
 ## 这是什么
