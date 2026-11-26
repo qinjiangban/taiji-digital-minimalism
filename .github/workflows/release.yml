@@ -1,51 +1,123 @@
 name: Release
 
-# 打 tag 即发版：推送 v1.1.0 这样的标签，自动打包技能目录并创建 Release。
+# 推送即发布。
+# 只要 taiji-digital-minimalism/ 有改动，就自动：决定版本号 → 改 SKILL.md → 打标签 → 打包 → 建 Release。
+# 版本号规则：
+#   · 你把 SKILL.md 的 version 改高了  → 直接用你写的版本
+#   · 你没改                          → 在最近标签基础上自增 patch（也可手动触发选 minor / major）
 on:
   push:
-    tags:
-      - "v*"
+    branches: [main]
+    paths:
+      - "taiji-digital-minimalism/**"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "版本递进方式"
+        required: true
+        default: auto
+        type: choice
+        options: [auto, patch, minor, major]
 
 permissions:
   contents: write
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip ci]') }}
     runs-on: ubuntu-latest
+    env:
+      BUMP: ${{ inputs.bump || 'auto' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: 读取 SKILL.md 中的版本号
-        id: meta
+      - name: 计算版本号
+        id: v
         shell: bash
         run: |
-          ver=$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md | sed 's/^version:[[:space:]]*//' | tr -d '\r' | xargs)
-          echo "version=$ver" >> "$GITHUB_OUTPUT"
-          echo "标签 ${GITHUB_REF_NAME} · SKILL.md v$ver"
+          set -euo pipefail
 
-      - name: 校验标签与版本号一致
-        shell: bash
-        run: |
-          want="v${{ steps.meta.outputs.version }}"
-          if [ "$want" != "${GITHUB_REF_NAME}" ]; then
-            echo "::error::SKILL.md 里的版本是 $want，标签是 ${GITHUB_REF_NAME}，两者必须一致。"
+          cur=$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md \
+                | sed 's/^version:[[:space:]]*//' | tr -d '\r' | xargs)
+          last_tag=$(git tag -l 'v*' --sort=-v:refname | head -1)
+          last=${last_tag#v}
+          [ -z "$last" ] && last=0.0.0
+
+          echo "SKILL.md: $cur ｜ 最近标签: ${last_tag:-无} ｜ 递进方式: $BUMP"
+
+          # SKILL.md 里的版本比最近标签高 → 说明是手动改的，直接采用
+          if [ "$cur" != "$last" ] && \
+             [ "$(printf '%s\n%s\n' "$cur" "$last" | sort -V | tail -1)" = "$cur" ]; then
+            new="$cur"
+            echo "采用 SKILL.md 中的版本：$new"
+          else
+            IFS=. read -r major minor patch <<< "$last"
+            case "$BUMP" in
+              major) major=$((major + 1)); minor=0; patch=0 ;;
+              minor) minor=$((minor + 1)); patch=0 ;;
+              *)     patch=$((patch + 1)) ;;
+            esac
+            new="$major.$minor.$patch"
+            echo "自增版本：$last → $new"
+          fi
+
+          if git rev-parse -q --verify "refs/tags/v$new" > /dev/null; then
+            echo "::error::标签 v$new 已存在，请检查版本号。"
             exit 1
           fi
+
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          echo "tag=v$new" >> "$GITHUB_OUTPUT"
+
+      - name: 写回 SKILL.md 并打标签
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -i "s/^version: .*/version: ${{ steps.v.outputs.version }}/" \
+            taiji-digital-minimalism/SKILL.md
+          grep -n '^version:' taiji-digital-minimalism/SKILL.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add taiji-digital-minimalism/SKILL.md
+          if git diff --cached --quiet; then
+            echo "版本号未变化，跳过提交"
+          else
+            git commit -m "chore(release): ${{ steps.v.outputs.tag }} [skip ci]"
+            git push origin HEAD:main
+          fi
+          git tag -f -a "${{ steps.v.outputs.tag }}" -m "${{ steps.v.outputs.tag }}"
+          git push origin "refs/tags/${{ steps.v.outputs.tag }}" --force
 
       - name: 打包
         shell: bash
         run: |
+          set -euo pipefail
           zip -r taiji-digital-minimalism.zip taiji-digital-minimalism \
             -x "*.DS_Store" -x "*__pycache__*" -x "*.pyc"
           sha256sum taiji-digital-minimalism.zip | tee SHA256SUMS.txt
-          unzip -l taiji-digital-minimalism.zip | tail -3
+          unzip -p taiji-digital-minimalism.zip taiji-digital-minimalism/SKILL.md \
+            | grep -m1 '^version:'
 
       - name: 创建 Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" \
-            taiji-digital-minimalism.zip SHA256SUMS.txt \
-            --title "太极数字极简主义的设计哲学理念 ${GITHUB_REF_NAME}" \
-            --generate-notes \
-            --verify-tag
+          set -euo pipefail
+          TAG="${{ steps.v.outputs.tag }}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG 已存在，仅更新资产"
+            gh release upload "$TAG" taiji-digital-minimalism.zip SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" \
+              taiji-digital-minimalism.zip SHA256SUMS.txt \
+              --title "太极数字极简主义的设计哲学理念 $TAG" \
+              --generate-notes \
+              --verify-tag
+          fi
