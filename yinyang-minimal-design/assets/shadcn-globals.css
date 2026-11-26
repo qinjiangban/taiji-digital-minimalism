@@ -1,0 +1,288 @@
+/* ============================================================
+   阴阳极简设计理念 · shadcn/ui 主题
+   Tailwind v4 · 直接替换 app/globals.css
+   ------------------------------------------------------------
+   依赖：tailwindcss@4, tw-animate-css（shadcn 默认已装）
+   若未安装 tw-animate-css，删除下面那行 import 即可。
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============ 阳 · Light ============ */
+:root {
+  --yy-field: #f7f6f3;
+  --yy-vessel-1: #ffffff;
+  --yy-vessel-2: #fbfaf8;
+  --yy-vessel-3: #f1f0ec;
+  --yy-ink-1: #121316;
+  --yy-ink-2: #5c5d61;
+  --yy-ink-3: #6c6d71;
+  --yy-hairline: rgba(18, 19, 22, 0.07);
+  --yy-hairline-strong: rgba(18, 19, 22, 0.12);
+  --yy-glass: rgba(255, 255, 255, 0.62);
+  --yy-glass-2: rgba(255, 255, 255, 0.78);
+  --yy-glass-3: rgba(250, 250, 248, 0.86);
+  --yy-ember: #c4402c;
+  --yy-ember-6: color-mix(in oklab, var(--yy-ember) 6%, transparent);
+  --yy-ember-12: color-mix(in oklab, var(--yy-ember) 12%, transparent);
+  --yy-ember-45: color-mix(in oklab, var(--yy-ember) 45%, transparent);
+  /* 离火用于文字时的取值（标记用 --yy-ember 即可） */
+  --yy-ember-text: #c4402c;
+  --yy-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
+
+  /* shadcn 语义 */
+  --background: var(--yy-field);
+  --foreground: var(--yy-ink-1);
+  --card: var(--yy-vessel-1);
+  --card-foreground: var(--yy-ink-1);
+  --popover: var(--yy-vessel-1);
+  --popover-foreground: var(--yy-ink-1);
+  --primary: var(--yy-ink-1);
+  --primary-foreground: #fafaf8;
+  --secondary: var(--yy-vessel-3);
+  --secondary-foreground: var(--yy-ink-1);
+  --muted: var(--yy-vessel-2);
+  --muted-foreground: var(--yy-ink-3);
+  --accent: color-mix(in oklab, var(--yy-ink-1) 5%, transparent);
+  --accent-foreground: var(--yy-ink-1);
+  --destructive: var(--yy-ember);
+  --border: var(--yy-hairline);
+  --input: var(--yy-hairline);
+  --ring: var(--yy-ember-45);
+  --radius: 12px;
+
+  color-scheme: light;
+}
+
+/* ============ 阴 · Dark ============ */
+.dark {
+  --yy-field: #08090a;
+  --yy-vessel-1: #101113;
+  --yy-vessel-2: #17181b;
+  --yy-vessel-3: #1f2125;
+  --yy-ink-1: #f2f2f0;
+  --yy-ink-2: #a3a3a0;
+  --yy-ink-3: #80817c;
+  --yy-hairline: rgba(255, 255, 255, 0.08);
+  --yy-hairline-strong: rgba(255, 255, 255, 0.14);
+  --yy-glass: rgba(255, 255, 255, 0.045);
+  --yy-glass-2: rgba(22, 23, 26, 0.72);
+  --yy-glass-3: rgba(8, 9, 10, 0.8);
+  --yy-ember: #c4402c;
+  --yy-ember-6: color-mix(in oklab, var(--yy-ember) 6%, transparent);
+  --yy-ember-12: color-mix(in oklab, var(--yy-ember) 12%, transparent);
+  --yy-ember-45: color-mix(in oklab, var(--yy-ember) 45%, transparent);
+  --yy-ember-text: #ca5341;
+  --yy-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+
+  --background: var(--yy-field);
+  --foreground: var(--yy-ink-1);
+  --card: var(--yy-vessel-1);
+  --card-foreground: var(--yy-ink-1);
+  --popover: var(--yy-vessel-1);
+  --popover-foreground: var(--yy-ink-1);
+  --primary: var(--yy-ink-1);
+  --primary-foreground: #0a0b0c;
+  --secondary: var(--yy-vessel-3);
+  --secondary-foreground: var(--yy-ink-1);
+  --muted: var(--yy-vessel-2);
+  --muted-foreground: var(--yy-ink-3);
+  --accent: rgba(255, 255, 255, 0.05);
+  --accent-foreground: var(--yy-ink-1);
+  --destructive: var(--yy-ember);
+  --border: var(--yy-hairline);
+  --input: var(--yy-hairline);
+  --ring: var(--yy-ember-45);
+  --radius: 12px;
+
+  color-scheme: dark;
+}
+
+/* ============ 暴露给 Tailwind ============ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-yy-field: var(--yy-field);
+  --color-yy-vessel-1: var(--yy-vessel-1);
+  --color-yy-vessel-2: var(--yy-vessel-2);
+  --color-yy-vessel-3: var(--yy-vessel-3);
+  --color-yy-ink-1: var(--yy-ink-1);
+  --color-yy-ink-2: var(--yy-ink-2);
+  --color-yy-ink-3: var(--yy-ink-3);
+  --color-yy-ember: var(--yy-ember);
+  --color-yy-ember-text: var(--yy-ember-text);
+
+  /* 圆角五档：覆盖 shadcn 的 calc 链，避免出现 6/10px 这类非法值 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC",
+    "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace,
+    monospace;
+
+  --ease-tai: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-yy: var(--yy-shadow);
+  --blur-glass: 24px;
+}
+
+/* ============ Base ============ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: "kern" 1, "liga" 1;
+    letter-spacing: 0;
+  }
+
+  table,
+  .tabular,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--yy-ember-12);
+    color: var(--yy-ink-1);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--yy-hairline-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ============ Components ============ */
+@layer components {
+  /* 场 */
+  .yy-field {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--yy-field);
+    min-height: 100dvh;
+  }
+
+  .yy-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.022;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  .dark .yy-grain::after {
+    opacity: 0.035;
+  }
+  .yy-grain > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 器：玻璃三档 */
+  .yy-glass-1 {
+    background: var(--yy-glass);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid var(--yy-hairline);
+  }
+  .yy-glass-1::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .yy-glass-2 {
+    background: var(--yy-glass-2);
+    -webkit-backdrop-filter: blur(40px) saturate(170%);
+    backdrop-filter: blur(40px) saturate(170%);
+    border: 1px solid var(--yy-hairline);
+    box-shadow: var(--yy-shadow);
+  }
+  .yy-glass-3 {
+    background: var(--yy-glass-3);
+    -webkit-backdrop-filter: blur(64px) saturate(160%);
+    backdrop-filter: blur(64px) saturate(160%);
+    border: 1px solid var(--yy-hairline);
+  }
+
+  /* 离火 */
+  .yy-ember-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--yy-ember);
+    box-shadow: 0 0 16px var(--yy-ember-45);
+    animation: yy-breathe 4s ease-in-out infinite;
+  }
+  .yy-ember-dot-static {
+    animation: none;
+  }
+  @keyframes yy-breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+}

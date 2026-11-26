@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="yyMarkTitle">
+  <title id="yyMarkTitle">阴阳极简 · 负空间太极标</title>
+  <desc>以单线勾勒太极分界，一点为阳中之阴。fill 与 stroke 使用 currentColor，可随文字色继承。</desc>
+
+  <!-- 外圆 -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="10" />
+
+  <!-- S 形分界：上弧向右、下弧向左 -->
+  <path d="M100,12 A44,44 0 0 1 100,100 A44,44 0 0 0 100,188"
+        fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+
+  <!-- 阳中之阴 -->
+  <circle cx="100" cy="56" r="14" fill="currentColor" />
+</svg>
