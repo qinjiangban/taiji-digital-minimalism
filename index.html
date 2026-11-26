@@ -620,8 +620,8 @@
   }
 
   /* ───────── reveal ───────── */
-  .rv { opacity: 0; transform: translateY(10px); transition: opacity 480ms var(--ease), transform 480ms var(--ease); }
-  .rv.in { opacity: 1; transform: none; }
+  .js .rv { opacity: 0; transform: translateY(10px); transition: opacity 480ms var(--ease), transform 480ms var(--ease); }
+  .js .rv.in { opacity: 1; transform: none; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -630,7 +630,7 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    .rv { opacity: 1; transform: none; }
+    .js .rv { opacity: 1; transform: none; }
   }
 
   /* ───────── responsive ───────── */
@@ -664,6 +664,7 @@
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js");</script>
 
 <nav class="nav">
   <div class="brand">
@@ -899,8 +900,8 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="idx">05</span>
-      <h2>复制这段话</h2>
-      <span class="note">交给任意模型，即刻生效</span>
+      <h2>一句话装上</h2>
+      <span class="note">复制后发给能读写文件的助手</span>
     </div>
 
     <div class="prompt rv">
@@ -908,36 +909,35 @@
         <span>PROMPT · 可直接复制</span>
         <button class="copy" data-copy>复制</button>
       </div>
-      <pre id="promptText">从现在起，按「阴阳极简设计理念」工作。
+      <pre id="promptText">帮我安装一个设计规范技能。
 
-建造顺序：先立场（背景、留白、明暗），再造器（容器最多三层，靠明度与模糊分层，不叠阴影），最后发息（文字与数据，一屏只有一个焦点）。
+仓库：https://github.com/qinjiangban/yinyang-minimal-design
+安装包：https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip
 
-硬约束
-· 全场只用一个能量色，覆盖面积 ≤ 2%，只做点、线、环，不做大面积填充
-· 首屏留白 ≥ 40%
-· 字重 ≤ 3 种；中文行宽 32–40 字；字距为 0
-· 圆角只用 8 / 12 / 20 / 28 / 999；间距吸附 8pt
-· 只动 opacity / transform / filter，时长 120 / 240 / 480ms
-· 状态不靠颜色单独传达，必须带符号或文案
+请依次执行：
+1. 下载上面的 zip
+2. 解压，确认包含 SKILL.md、references/、assets/
+3. 放进你的技能目录；不确定位置就先问我
+4. 读一遍 SKILL.md，用三句话复述核心规则，确认已生效
 
-每次输出前，逐条自检并说明是否满足。</pre>
+装好后，之后做界面、品牌、视频排版时默认按它执行。</pre>
     </div>
 
     <div class="steps rv">
       <div class="step">
         <div class="n">01</div>
         <h3>复制</h3>
-        <p>点上面的按钮，全文进剪贴板。</p>
+        <p>点上面的按钮，整段进剪贴板。</p>
       </div>
       <div class="step">
         <div class="n">02</div>
         <h3>粘贴</h3>
-        <p>发给任意模型，附上你的需求。</p>
+        <p>发给能读写文件的助手。</p>
       </div>
       <div class="step">
         <div class="n">03</div>
-        <h3>开工</h3>
-        <p>它会按这套规范产出，并逐条自检。</p>
+        <h3>装好</h3>
+        <p>它会自己下载、解压、确认生效。</p>
       </div>
     </div>
 
@@ -991,6 +991,10 @@
     } else {
       items.forEach(function (el) { el.classList.add("in"); });
     }
+    // 兜底：无论观察器是否触发，2.5s 后全部可见
+    setTimeout(function () {
+      items.forEach(function (el) { el.classList.add("in"); });
+    }, 2500);
 
     var pre = document.getElementById("promptText");
     var triggers = document.querySelectorAll("[data-copy]");
