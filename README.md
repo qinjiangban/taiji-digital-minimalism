@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip"><b>下载规范包 ↓</b></a>
+  <a href="https://github.com/qinjiangban/太极数字极简主义的设计哲学理念/raw/main/yinyang-minimal-design.zip"><b>下载规范包 ↓</b></a>
   &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; 159 KB &nbsp;·&nbsp; 无依赖
 </p>
 
