@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip"><b>下载规范包 ↓</b></a>
-  &nbsp;·&nbsp; v1.1.0 &nbsp;·&nbsp; 160 KB &nbsp;·&nbsp; 无依赖
+  &nbsp;·&nbsp; 无依赖 &nbsp;·&nbsp; 随 Release 更新
 </p>
 
 ![预览](./preview.png)
@@ -100,19 +100,22 @@ Watch it, copy the prompt, or paste `SKILL.md` into any model.
 
 ## 版本管理
 
-当前 `v1.1.0`。历史版本都在 [Releases](https://github.com/qinjiangban/taiji-digital-minimalism/releases)，每次发版附带
-`taiji-digital-minimalism.zip` 和 `SHA256SUMS.txt`。
+版本号**只写在一个地方**：`taiji-digital-minimalism/SKILL.md` 的 `version` 字段。
+页面、README、下载链接都不写版本号，统一指向 `releases/latest`，所以不存在"多处不一致"。
 
-仓库里只放源码，不放 zip——安装包统一由 Release 产出。
-
-**下载地址永远指向最新版：**
+仓库里只放源码，zip 由 Release 产出。下载地址恒定：
 
 ```
 https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip
 ```
 
-**发新版本：**
+**发新版本只做两步：**
 
-1. 改 `taiji-digital-minimalism/SKILL.md` 里的 `version`
-2. 提交后打标签并推送：`git tag v1.1.1 && git push origin v1.1.1`
-3. GitHub Actions 自动打包、校验标签与版本号一致、创建 Release
+```bash
+# 1. 改 SKILL.md 里的 version
+# 2. 打同名标签并推送
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+标签推上去后，Actions 自动校验标签与 `version` 是否一致 → 打包 → 创建 Release（附 `SHA256SUMS.txt`）。
+版本历史见 [Releases](https://github.com/qinjiangban/taiji-digital-minimalism/releases)。
