@@ -11,28 +11,43 @@
 
 <p align="center">
   <a href="https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip"><b>下载规范包 ↓</b></a>
-  &nbsp;·&nbsp; 无依赖 &nbsp;·&nbsp; 随 Release 更新
+  &nbsp;·&nbsp; 无依赖 &nbsp;·&nbsp; 可离线使用
 </p>
 
 ![预览](./preview.png)
 
-> 线上预览：开启 GitHub Pages（main / root）后，直接访问仓库站点即可。
+<p align="center">
+  <a href="https://qinjiangban.github.io/taiji-digital-minimalism/">在线预览</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/qinjiangban/taiji-digital-minimalism/releases">版本历史</a>
+</p>
 
 ---
 
-## 这是什么
+## 它解决什么
 
-一个设计系统，也是一段可以直接发给模型的提示词。
+做设计时最常卡住的不是不会画，是说不清：
 
-装上它，模型会按这套规范产出；不装，把 `SKILL.md` 或首页那段提示词贴给任意模型，效果一样。
+- 这个页面为什么显得高级，那个为什么显得廉价
+- 同一个产品，官网、App、海报、视频为什么像四个团队做的
+- 改完之后，怎么判断是真的改好了
 
-它解决三个问题：
+这套规范把三件事变成可执行的：**判断有依据、跨介质有共同语言、交付有验收标准**。
 
-- **判断依据**：不再用「高级」「大气」争论，每条规则都有可数判据。
-- **跨介质一致**：UI、品牌、Figma、代码、视频，共用一套 token。
-- **可验收**：25 项清单 + 打分表，评审只对着表说话。
+## 怎么用
+
+**一句话安装**
+打开[在线预览](https://qinjiangban.github.io/taiji-digital-minimalism/)，点「复制提示词」，把那段话发给能读写文件的助手——它会自己下载、解压、确认生效。
+
+**下载后手动装**
+下载 zip，解压，把 `taiji-digital-minimalism/` 放进你的技能目录。
+
+**直接用**
+把 [`SKILL.md`](./taiji-digital-minimalism/SKILL.md) 的内容贴给任何模型，它就能按这套规范工作。
 
 ## 四条硬指标
+
+判断一个界面是否合规，先看这四个数：
 
 | 指标 | 上限 |
 |---|---|
@@ -41,26 +56,15 @@
 | 字重种类 | ≤ 3 |
 | 一屏焦点 | 1 |
 
-## 怎么用
-
-**方式一 · 一句话安装**
-打开站点首页，点「复制提示词」，把那段安装指令发给能读写文件的助手——它会自己下载、解压、确认生效。
-
-**方式二 · 下载规范包**
-下载 `taiji-digital-minimalism.zip`，导入到支持技能包的工具；或解压后放到你的技能目录。
-
-**方式三 · 直接读**
-[`SKILL.md`](./taiji-digital-minimalism/SKILL.md) 是完整规范，可直接作为上下文投喂。
-
 ## 里面有什么
 
 ```
 taiji-digital-minimalism/
-├── SKILL.md                  技能定义：三层结构 / 五行五律 / 八卦原型 / 工作流
+├── SKILL.md                  规范主文件：三层结构 / 五行五律 / 八卦原型 / 工作流
 ├── references/
-│   ├── 01-philosophy.md      宇宙观：为什么是太极
-│   ├── 02-visual-system.md   视觉系统：色 / 字 / 间距 / 玻璃 / 动效
-│   ├── 03-shadcn-ui.md       shadcn/ui + Tailwind v4 完整实现
+│   ├── 01-philosophy.md      为什么是太极
+│   ├── 02-visual-system.md   色 / 字 / 间距 / 玻璃 / 动效
+│   ├── 03-shadcn-ui.md       shadcn/ui + Tailwind v4 实现
 │   ├── 04-figma.md           Figma 变量、组件库、交付规范
 │   ├── 05-brand-graphic.md   品牌、平面、生图提示词
 │   ├── 06-video-visual.md    竖屏视频排版与字幕动效
@@ -74,16 +78,18 @@ taiji-digital-minimalism/
 │   ├── logo.png              品牌标 1:1
 │   └── showcase.html         全系统演示页
 └── scripts/
-    └── taiji.py            tokens / contrast / audit
+    └── taiji.py              tokens / contrast / audit
 ```
 
 ## 三个命令
+
+装上之后，这三条能直接用在你的项目里：
 
 ```bash
 # 生成双模 token，并输出对比度报告
 python scripts/taiji.py tokens --preset danhuo --out tokens.css
 
-# 校验任意前景/背景的对比度
+# 校验任意前景 / 背景的对比度
 python scripts/taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
 
 # 扫描项目违规：色相超预算 / 非法圆角 / 700+ 字重
@@ -96,27 +102,9 @@ python scripts/taiji.py audit ./src --strict
 
 It ships a Field–Vessel–Signal build order, five design laws mapped to the Five Elements, eight component archetypes mapped to the trigrams, dual-mode design tokens, a shadcn/ui + Tailwind v4 implementation, and a 25-point review checklist.
 
-Watch it, copy the prompt, or paste `SKILL.md` into any model.
+Install it as a skill, copy the prompt from the site, or paste `SKILL.md` into any model.
 
-## 版本管理
+## 版本
 
-版本号**只写在一个地方**：`taiji-digital-minimalism/SKILL.md` 的 `version` 字段。
-页面、README、下载链接都不写版本号，统一指向 `releases/latest`，所以不存在"多处不一致"。
-
-仓库里只放源码，zip 由 Release 产出。下载地址恒定：
-
-```
-https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip
-```
-
-**发新版本只做两步：**
-
-```bash
-# 1. 改 SKILL.md 里的 version
-# 2. 用同一个值打标签并推送，避免手抄出错
-VERSION=$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md | sed 's/version:[[:space:]]*//' | tr -d '')
-git tag "v$VERSION" && git push origin "v$VERSION"
-```
-
-标签推上去后，Actions 自动校验标签与 `version` 是否一致 → 打包 → 创建 Release（附 `SHA256SUMS.txt`）。
-版本历史见 [Releases](https://github.com/qinjiangban/taiji-digital-minimalism/releases)。
+所有版本在 [Releases](https://github.com/qinjiangban/taiji-digital-minimalism/releases)。
+下载链接始终指向最新版，长期可用，不用 bookmark 具体版本。
