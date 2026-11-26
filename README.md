@@ -10,25 +10,25 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip"><b>下载技能包 ↓</b></a>
+  <a href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip"><b>下载规范包 ↓</b></a>
   &nbsp;·&nbsp; v1.0.0 &nbsp;·&nbsp; 159 KB &nbsp;·&nbsp; 无依赖
 </p>
 
 ![预览](./preview.png)
 
-> 预览页：[`index.html`](./index.html)。开启 GitHub Pages（main / root）后可直接访问，
-> 也可把 `index.html` 放到任意静态托管。
+> 线上预览：开启 GitHub Pages（main / root）后，直接访问仓库站点即可。
 
 ---
 
 ## 这是什么
 
-一个可安装的 **WorkBuddy 技能**，同时是一份公开的设计规范。
-装上它，AI 会按这套系统做界面；不装，把 `SKILL.md` 贴给任何模型也一样生效。
+一个设计系统，也是一段可以直接发给模型的提示词。
+
+装上它，模型会按这套规范产出；不装，把 `SKILL.md` 或首页那段提示词贴给任意模型，效果一样。
 
 它解决三个问题：
 
-- **判断依据**：不再用「高级」「大气」争论，每条规则都有可数的判据。
+- **判断依据**：不再用「高级」「大气」争论，每条规则都有可数判据。
 - **跨介质一致**：UI、品牌、Figma、代码、视频，共用一套 token。
 - **可验收**：25 项清单 + 打分表，评审只对着表说话。
 
@@ -41,19 +41,16 @@
 | 字重种类 | ≤ 3 |
 | 一屏焦点 | 1 |
 
-## 安装
+## 怎么用
 
-**方式一 · 装进 WorkBuddy**
-下载 `yinyang-minimal-design.zip` → WorkBuddy → 技能 → 上传技能包。
+**方式一 · 复制提示词**
+打开站点首页，点「复制提示词」，粘贴给任意模型，附上你的需求。
 
-**方式二 · 命令行**
+**方式二 · 下载规范包**
+下载 `yinyang-minimal-design.zip`，导入到支持技能包的工具；或解压后放到你的技能目录。
 
-```bash
-unzip yinyang-minimal-design.zip -d ~/.workbuddy/skills/
-```
-
-**方式三 · 零安装**
-把 [`SKILL.md`](./yinyang-minimal-design/SKILL.md) 的内容直接贴给任意模型。
+**方式三 · 直接读**
+[`SKILL.md`](./yinyang-minimal-design/SKILL.md) 是完整规范，可直接作为上下文投喂。
 
 ## 里面有什么
 
@@ -65,7 +62,7 @@ yinyang-minimal-design/
 │   ├── 02-visual-system.md   视觉系统：色 / 字 / 间距 / 玻璃 / 动效
 │   ├── 03-shadcn-ui.md       shadcn/ui + Tailwind v4 完整实现
 │   ├── 04-figma.md           Figma 变量、组件库、交付规范
-│   ├── 05-brand-graphic.md   品牌、平面、AI 生图提示词
+│   ├── 05-brand-graphic.md   品牌、平面、生图提示词
 │   ├── 06-video-visual.md    竖屏视频排版与字幕动效
 │   └── 07-review.md          25 项验收清单与评分
 ├── assets/
@@ -99,10 +96,8 @@ python scripts/yinyang.py audit ./src --strict
 
 It ships a Field–Vessel–Signal build order, five design laws mapped to the Five Elements, eight component archetypes mapped to the trigrams, dual-mode design tokens, a shadcn/ui + Tailwind v4 implementation, and a 25-point review checklist.
 
-Install as a WorkBuddy skill, or paste `SKILL.md` into any model.
+Watch it, copy the prompt, or paste `SKILL.md` into any model.
 
-## 作者
+## 版本
 
-覃江扮 · [jiangban.eth](https://jiangban.eth.limo) · [@qinjiangban](https://github.com/qinjiangban)
-
-页面演示：[jiangban.eth.limo/yin-yang/](https://jiangban.eth.limo/yin-yang/)
+`v1.0.0` — 初始版本。改动记录见 commit 历史。

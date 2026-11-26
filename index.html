@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>阴阳极简设计理念 · Yin-Yang Minimalism</title>
-<meta name="description" content="以太极宇宙观为内核、黑白灰毛玻璃为表层的设计系统。一套规范，覆盖 UI、品牌、Figma、代码与视频。" />
+<meta name="description" content="以太极宇宙观为内核、黑白灰毛玻璃为表层的设计系统。一条提示词即可让任意模型按这套规范工作。" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="阴阳极简设计理念" />
 <meta property="og:description" content="用最少的元素，承载最大的系统感。" />
@@ -86,9 +86,21 @@
   }
   .brand { display: flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: 0.04em; }
   .brand svg { width: 18px; height: 18px; display: block; }
-  .nav-r { display: flex; align-items: center; gap: 8px; }
+  .nav-r { display: flex; align-items: center; gap: 6px; }
   .nav a.link { font-size: 12px; color: var(--ink3); padding: 0 10px; transition: color 120ms var(--ease); }
   .nav a.link:hover { color: var(--ink1); }
+
+  .gh {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--ink2);
+    border: 1px solid var(--hair);
+    transition: color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .gh:hover { color: var(--ink1); background: var(--glass); }
+  .gh svg { width: 15px; height: 15px; display: block; }
 
   .pill {
     height: 34px;
@@ -101,6 +113,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
     transition: opacity 120ms var(--ease), transform 120ms var(--ease);
   }
   .pill:hover { opacity: 0.88; }
@@ -196,12 +211,14 @@
     align-items: center;
     gap: 8px;
     border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
     transition: background-color 120ms var(--ease), opacity 120ms var(--ease), transform 120ms var(--ease);
   }
   .btn:active { transform: scale(0.985); }
   .btn-primary { background: var(--ink1); color: var(--field); }
   .btn-primary:hover { opacity: 0.88; }
-  .btn-ghost { color: var(--ink2); border-color: var(--hair); }
+  .btn-ghost { color: var(--ink2); border-color: var(--hair); background: transparent; }
   .btn-ghost:hover { background: var(--glass); color: var(--ink1); }
 
   .ticks {
@@ -510,9 +527,55 @@
   .glass-mini .cp { font-size: 9px; padding: 4px 9px; border-radius: 5px; border: 1px solid var(--hair); color: var(--ink3); }
   .glass-mini .cp.on { background: var(--ink1); color: var(--field); border-color: transparent; }
 
+  /* ───────── 提示词 ───────── */
+  .prompt {
+    border: 1px solid var(--hair);
+    border-radius: 20px;
+    background: var(--v1);
+    overflow: hidden;
+  }
+  .prompt-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .prompt-head span {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink3);
+  }
+  .prompt-head .copy {
+    margin-left: auto;
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink1);
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .prompt-head .copy:hover { background: var(--glass); }
+  .prompt-head .copy.done { background: var(--ink1); color: var(--field); border-color: transparent; }
+
+  .prompt pre {
+    padding: 24px 26px 28px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 2;
+    color: var(--ink2);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
   /* ───────── 安装 ───────── */
   .install { padding-bottom: 120px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .steps { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .step { border-top: 1px solid var(--hair); padding-top: 22px; }
   .step .n {
     font-family: var(--mono);
@@ -535,10 +598,12 @@
     flex-wrap: wrap;
   }
   .dl-left { display: flex; align-items: center; gap: 16px; }
-  .dl-left svg { width: 34px; height: 34px; flex: none; }
+  .dl-left svg.mark { width: 34px; height: 34px; flex: none; }
   .dl-left b { display: block; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
   .dl-left span { display: block; margin-top: 3px; font-family: var(--mono); font-size: 10px; color: var(--ink3); letter-spacing: 0.06em; }
-  .dl-right { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+  .dl-right { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .dl-right .gh { width: 46px; height: 46px; border-radius: 8px; }
+  .dl-right .gh svg { width: 18px; height: 18px; }
 
   footer {
     position: relative;
@@ -547,7 +612,7 @@
     padding: 30px 0 40px;
   }
   .foot {
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center;
     font-family: var(--mono);
     font-size: 10px;
     color: var(--ink3);
@@ -587,6 +652,7 @@
     .ticks { gap: 16px; font-size: 10px; }
     .dl-bar { padding: 20px; }
     .dl-right { margin-left: 0; width: 100%; }
+    .prompt pre { padding: 20px; font-size: 12px; }
   }
 
   @media (max-width: 520px) {
@@ -613,8 +679,11 @@
     <a class="link" href="#color">色</a>
     <a class="link" href="#type">字</a>
     <a class="link" href="#parts">件</a>
-    <a class="link" href="#install">装</a>
-    <a class="pill" href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip">下载</a>
+    <a class="link" href="#use">用它</a>
+    <a class="gh" href="https://github.com/qinjiangban/yinyang-minimal-design" target="_blank" rel="noopener" aria-label="GitHub 源码">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <button class="pill" data-copy>复制提示词</button>
   </div>
 </nav>
 
@@ -631,8 +700,8 @@
     <h1>阴阳极简</h1>
     <p class="sub">用最少的元素，承载最大的系统感</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip">下载技能包</a>
-      <a class="btn btn-ghost" href="#specimen">先看成品</a>
+      <button class="btn btn-primary" data-copy>复制提示词</button>
+      <a class="btn btn-ghost" href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip">下载 zip</a>
     </div>
     <div class="ticks">
       <span>1 套规范</span>
@@ -653,7 +722,7 @@
     <div class="frame rv">
       <div class="frame-bar">
         <span class="lights"><i></i><i></i><i></i></span>
-        <span class="url">app.trace.eth / 总览</span>
+        <span class="url">app.mono / 总览</span>
         <span class="live"><i></i>实时</span>
       </div>
 
@@ -787,7 +856,7 @@
       </div>
 
       <div class="tile">
-        <div class="inp focus">jiangban.eth</div>
+        <div class="inp focus">acme.eth</div>
         <div class="err"><i></i>该域名已被占用</div>
       </div>
 
@@ -826,46 +895,68 @@
   </div>
 </section>
 
-<section id="install" class="install">
+<section id="use">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="idx">05</span>
-      <h2>三步装进去</h2>
-      <span class="note">WorkBuddy 技能</span>
+      <h2>复制这段话</h2>
+      <span class="note">交给任意模型，即刻生效</span>
+    </div>
+
+    <div class="prompt rv">
+      <div class="prompt-head">
+        <span>PROMPT · 可直接复制</span>
+        <button class="copy" data-copy>复制</button>
+      </div>
+      <pre id="promptText">从现在起，按「阴阳极简设计理念」工作。
+
+建造顺序：先立场（背景、留白、明暗），再造器（容器最多三层，靠明度与模糊分层，不叠阴影），最后发息（文字与数据，一屏只有一个焦点）。
+
+硬约束
+· 全场只用一个能量色，覆盖面积 ≤ 2%，只做点、线、环，不做大面积填充
+· 首屏留白 ≥ 40%
+· 字重 ≤ 3 种；中文行宽 32–40 字；字距为 0
+· 圆角只用 8 / 12 / 20 / 28 / 999；间距吸附 8pt
+· 只动 opacity / transform / filter，时长 120 / 240 / 480ms
+· 状态不靠颜色单独传达，必须带符号或文案
+
+每次输出前，逐条自检并说明是否满足。</pre>
     </div>
 
     <div class="steps rv">
       <div class="step">
         <div class="n">01</div>
-        <h3>下载</h3>
-        <p>一个 zip，纯文本与静态资产。</p>
+        <h3>复制</h3>
+        <p>点上面的按钮，全文进剪贴板。</p>
       </div>
       <div class="step">
         <div class="n">02</div>
-        <h3>上传</h3>
-        <p>WorkBuddy → 技能 → 上传技能包。</p>
+        <h3>粘贴</h3>
+        <p>发给任意模型，附上你的需求。</p>
       </div>
       <div class="step">
         <div class="n">03</div>
-        <h3>说话</h3>
-        <p>「用阴阳极简设计一套登录页」。</p>
+        <h3>开工</h3>
+        <p>它会按这套规范产出，并逐条自检。</p>
       </div>
     </div>
 
     <div class="dl-bar rv">
       <div class="dl-left">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
+        <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="9"/>
           <path d="M100,12 A44,44 0 0 1 100,100 A44,44 0 0 0 100,188" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
           <circle cx="100" cy="56" r="15" fill="currentColor"/>
         </svg>
         <div>
-          <b>阴阳极简设计理念</b>
-          <span>V1.0.0 · 159 KB · 无依赖</span>
+          <b>完整规范包</b>
+          <span>V1.0.0 · 159 KB · 七份文档 / 三份资产 / 一个脚本</span>
         </div>
       </div>
       <div class="dl-right">
-        <a class="btn btn-ghost" href="https://github.com/qinjiangban/yinyang-minimal-design">看源码</a>
+        <a class="gh" href="https://github.com/qinjiangban/yinyang-minimal-design" target="_blank" rel="noopener" aria-label="GitHub 源码">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
         <a class="btn btn-primary" href="https://github.com/qinjiangban/yinyang-minimal-design/raw/main/yinyang-minimal-design.zip">下载 zip</a>
       </div>
     </div>
@@ -874,30 +965,75 @@
 
 <footer>
   <div class="wrap foot">
-    <span>阴阳极简设计理念 · YIN-YANG MINIMALISM</span>
-    <span>覃江扮 · jiangban.eth</span>
+    <span>阴阳极简设计理念 · YIN-YANG MINIMALISM · V1.0.0</span>
+    <a class="gh" href="https://github.com/qinjiangban/yinyang-minimal-design" target="_blank" rel="noopener" aria-label="GitHub 源码">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
   </div>
 </footer>
 
 <script>
   (function () {
     var items = document.querySelectorAll(".rv");
-    if (!("IntersectionObserver" in window)) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      items.forEach(function (el) { io.observe(el); });
+    } else {
       items.forEach(function (el) { el.classList.add("in"); });
-      return;
     }
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            e.target.classList.add("in");
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    items.forEach(function (el) { io.observe(el); });
+
+    var pre = document.getElementById("promptText");
+    var triggers = document.querySelectorAll("[data-copy]");
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy") ? resolve() : reject();
+        } catch (e) {
+          reject(e);
+        }
+        document.body.removeChild(ta);
+      });
+    }
+
+    triggers.forEach(function (btn) {
+      var label = btn.textContent;
+      btn.addEventListener("click", function () {
+        copyText(pre.textContent)
+          .then(function () {
+            btn.textContent = "已复制";
+            btn.classList.add("done");
+            setTimeout(function () {
+              btn.textContent = label;
+              btn.classList.remove("done");
+            }, 1800);
+          })
+          .catch(function () {
+            btn.textContent = "复制失败";
+            setTimeout(function () { btn.textContent = label; }, 1800);
+          });
+      });
+    });
   })();
 </script>
 </body>
