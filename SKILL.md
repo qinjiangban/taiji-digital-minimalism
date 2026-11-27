@@ -13,7 +13,7 @@ examples_en:
   - "Design a login page in Taiji Digital Minimalism"
   - "Review this interface against the Taiji system"
   - "Build a monochrome brand identity for this product"
-version: 1.0.2
+version: 1.0.3
 author: 覃江扮
 agent_created: true
 ---
