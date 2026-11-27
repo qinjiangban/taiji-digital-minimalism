@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.png" width="88" alt="太极数字极简主义" />
+  <img src="./docs/logo.png" width="88" alt="太极数字极简主义" />
 </p>
 
 <h1 align="center">太极数字极简主义的设计哲学理念</h1>
@@ -14,7 +14,7 @@
   &nbsp;·&nbsp; 无依赖 &nbsp;·&nbsp; 可离线使用
 </p>
 
-![预览](./preview.png)
+![预览](./docs/preview.png)
 
 <p align="center">
   <a href="https://qinjiangban.github.io/taiji-digital-minimalism/">在线预览</a>
@@ -40,10 +40,10 @@
 打开[在线预览](https://qinjiangban.github.io/taiji-digital-minimalism/)，点「复制提示词」，把那段话发给能读写文件的助手——它会自己下载、解压、确认生效。
 
 **下载后手动装**
-下载 zip，解压，把 `taiji-digital-minimalism/` 放进你的技能目录。
+下载 zip，解压，把 `taiji-digital-minimalism/` 整个目录放进你的技能目录。
 
 **直接用**
-把 [`SKILL.md`](./taiji-digital-minimalism/SKILL.md) 的内容贴给任何模型，它就能按这套规范工作。
+把 [`SKILL.md`](./SKILL.md) 的内容贴给任何模型，它就能按这套规范工作。
 
 ## 四条硬指标
 
@@ -57,6 +57,8 @@
 | 一屏焦点 | 1 |
 
 ## 里面有什么
+
+仓库根目录就是技能包本身，解压 / 克隆后可直接放进平台技能目录：
 
 ```
 taiji-digital-minimalism/
@@ -77,9 +79,14 @@ taiji-digital-minimalism/
 │   ├── taiji-grid.svg        构图网格
 │   ├── logo.png              品牌标 1:1
 │   └── showcase.html         全系统演示页
-└── scripts/
-    └── taiji.py              tokens / contrast / audit
+├── scripts/
+│   └── taiji.py              tokens / contrast / audit
+├── docs/                     在线预览页（GitHub Pages 源）
+├── README.md
+└── LICENSE
 ```
+
+分工只有两条：**`SKILL.md` + `references/` + `scripts/` + `assets/` 是技能本体**，`docs/` 是给人看的落地页，不参与发版。
 
 ## 三个命令
 

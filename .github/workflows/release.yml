@@ -1,7 +1,9 @@
 name: Release
 
 # 推送即发布。
-# 只要 taiji-digital-minimalism/ 有改动，就自动：决定版本号 → 改 SKILL.md → 打标签 → 打包 → 建 Release。
+# 技能包本身（SKILL.md / references / scripts / assets）有改动才发版：
+#   决定版本号 → 改 SKILL.md → 打标签 → 打包 → 建 Release。
+# 只改 docs/（落地页）或 README 不触发发版。
 # 版本号规则：
 #   · 你把 SKILL.md 的 version 改高了  → 直接用你写的版本
 #   · 你没改                          → 在最近标签基础上自增 patch（也可手动触发选 minor / major）
@@ -9,7 +11,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "taiji-digital-minimalism/**"
+      - "SKILL.md"
+      - "references/**"
+      - "scripts/**"
+      - "assets/**"
   workflow_dispatch:
     inputs:
       bump:
@@ -43,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          cur=$(grep -m1 '^version:' taiji-digital-minimalism/SKILL.md \
+          cur=$(grep -m1 '^version:' SKILL.md \
                 | sed 's/^version:[[:space:]]*//' | tr -d '\r' | xargs)
           last_tag=$(git tag -l 'v*' --sort=-v:refname | head -1)
           last=${last_tag#v}
@@ -79,13 +84,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sed -i "s/^version: .*/version: ${{ steps.v.outputs.version }}/" \
-            taiji-digital-minimalism/SKILL.md
-          grep -n '^version:' taiji-digital-minimalism/SKILL.md
+          sed -i "s/^version: .*/version: ${{ steps.v.outputs.version }}/" SKILL.md
+          grep -n '^version:' SKILL.md
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add taiji-digital-minimalism/SKILL.md
+          git add SKILL.md
           if git diff --cached --quiet; then
             echo "版本号未变化，跳过提交"
           else
@@ -99,9 +103,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          zip -r taiji-digital-minimalism.zip taiji-digital-minimalism \
-            -x "*.DS_Store" -x "*__pycache__*" -x "*.pyc"
+          # 技能包正文在仓库根，压缩时补回顶层目录：解压得到 taiji-digital-minimalism/，
+          # 可直接整目录放进平台技能目录。
+          STAGE="build/taiji-digital-minimalism"
+          rm -rf build
+          mkdir -p "$STAGE"
+          cp SKILL.md README.md LICENSE "$STAGE"/
+          cp -R references scripts assets "$STAGE"/
+          find "$STAGE" -name '__pycache__' -type d -prune -exec rm -rf {} +
+          find "$STAGE" \( -name '*.pyc' -o -name '.DS_Store' \) -delete
+          ( cd build && zip -qr ../taiji-digital-minimalism.zip taiji-digital-minimalism )
           sha256sum taiji-digital-minimalism.zip | tee SHA256SUMS.txt
+          unzip -l taiji-digital-minimalism.zip | head -8
           unzip -p taiji-digital-minimalism.zip taiji-digital-minimalism/SKILL.md \
             | grep -m1 '^version:'
 

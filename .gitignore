@@ -8,3 +8,8 @@ Thumbs.db
 
 # 发布产物：由 Release 管理，不入库
 *.zip
+build/
+
+# Python
+__pycache__/
+*.pyc
