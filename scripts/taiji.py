@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """太极数字极简主义的设计哲学理念 · 命令行工具
-Taiji Digital Minimalism CLI · v1.0
+Taiji Digital Minimalism CLI · 版本见 SKILL.md
 
 用法:
     python taiji.py tokens --preset danhuo --out tokens.css
@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 from typing import Iterable
 
 # ---------------------------------------------------------------------------
@@ -211,11 +212,25 @@ def derive_text_accent(accent: str, field: str, target: float = 4.5) -> str:
     return toward
 
 
+def skill_version() -> str:
+    """从 SKILL.md 读取版本号，避免在脚本里重复写死。"""
+    here = Path(__file__).resolve().parent
+    for candidate in (here.parent / "SKILL.md", here / "SKILL.md"):
+        try:
+            text = candidate.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        match = re.search(r"^version:\s*([0-9A-Za-z.+-]+)", text, re.M)
+        if match:
+            return match.group(1)
+    return "0.0.0"
+
+
 def build_tokens(accent: str) -> dict:
     return {
         "meta": {
             "system": "太极数字极简主义的设计哲学理念",
-            "version": "1.0",
+            "version": skill_version(),
             "accent": accent.upper(),
             "scale": SCALE,
         },
