@@ -13,7 +13,7 @@ examples_en:
   - "Design a login page in Taiji Digital Minimalism"
   - "Review this interface against the Taiji system"
   - "Build a monochrome brand identity for this product"
-version: 2.0.1
+version: 2.0.0
 author: 覃江扮
 agent_created: true
 ---
@@ -214,10 +214,8 @@ python scripts/taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
 | `assets/shadcn-globals.css` | shadcn/ui + Tailwind v4 主题文件，替换即用 |
 | `assets/glass.tsx` | `Field` / `Vessel` / `MarkDot` / `YinYangToggle` 四个组件 |
 | `assets/taiji-grid.svg` | 构图辅助网格（场 / 器 / 息 分区） |
-| `assets/taiji-mark.svg` | 负空间太极标，`currentColor`，随明暗自动反相 |
-| `assets/taiji-compact.svg` | ≤24px 简化标（月相形），单形无第二色 |
-| `assets/logo.png` / `logo-dark.png` | 品牌标 512×512 位图；浅底 / 暗底两版，勿混用 |
-| `assets/logo-compact.png` | 简化标 512×512 位图，用于 ≤48px 场景 |
+| `assets/taiji-mark.svg` | 负空间太极标，可直接作 Logo 基底 |
+| `assets/logo.png` / `logo-compact.png` | 品牌标 1:1；紧凑版用于 ≤48px 场景 |
 | `assets/showcase.html` | 全系统演示页，也可作商店预览图 |
 | `scripts/taiji.py` | `tokens` 生成 token / `contrast` 校验对比度 / `audit` 扫描违规 |
 

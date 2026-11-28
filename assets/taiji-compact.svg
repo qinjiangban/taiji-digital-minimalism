@@ -1,15 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="tjCompactTitle">
-  <title id="tjCompactTitle">太极数字极简主义 · 简化标</title>
-  <desc>≤24px 简化标（references/05-brand-graphic.md §2.3）：月相形——主圆 D=176，右侧咬去一个 r=40、圆心距 64 的缺口，咬入深度 16（9.1% D）。只用一个形，缩到 16px 仍可辨。单色 currentColor，无第二色。</desc>
-
-  <!-- 月相弧：外弧为 r=88 的大圆（从 P1 顺时针绕远路到 P2），
-       内弧为 r=40 的缺口圆（逆向返回 P1）。
-       两圆交点 P1(180,136.66) / P2(180,63.34)，由
-       d=64, r=40, R=88 解得，非目测。 -->
-  <path fill="currentColor" d="
-    M180,136.66
-    A88,88 0 1,1 180,63.34
-    A40,40 0 0,0 180,136.66
-    Z
-  "/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="太极简化标">
+<desc>≤24px 简化标（references/05-brand-graphic.md §2.3）：实心圆 + 反色小圆缺口，月相形。</desc>
+<path fill="currentColor" fill-rule="evenodd" d="M100,12 a88,88 0 1 0 0,176 a88,88 0 1 0 0,-176 Z M138,92 a36,36 0 1 1 0,72 a36,36 0 1 1 0,-72 Z"/>
 </svg>
