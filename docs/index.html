@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- tj-ignore-file: 技能落地页，故意并列展示色板与多种预设 -->
+<!-- tj-ignore-file: 技能落地页，刻意放大展示 token 色板 -->
 <html lang="zh-CN" class="dark">
 <head>
 <meta charset="utf-8" />
@@ -29,7 +29,7 @@
     --shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
     --field-noise: 0.035;
     --chart-dim: #1f2125;
-    --code-bg: #0b0c0e;
+    --code-bg: #101113;
   }
   /* 阳 · Light（html.light 时生效，取值与 assets/tokens.css 一致） */
   html.light {
@@ -1061,9 +1061,9 @@
   )
 );
 
-<span class="cl">/* 离火 EmberDot —— 全站唯一的能量色，只做点与线 */</span>
-<span class="kw">export const</span> EmberDot = ({ pulse = <span class="kw">false</span>, ...props }) =&gt; (
-  &lt;span aria-hidden data-ember data-pulse={pulse} {...props} /&gt;
+<span class="cl">/* 标记 MarkDot —— 无彩焦点，靠墨 1 反相，只做点与线 */</span>
+<span class="kw">export const</span> MarkDot = ({ pulse = <span class="kw">false</span>, ...props }) =&gt; (
+  &lt;span aria-hidden data-mark data-pulse={pulse} {...props} /&gt;
 );</pre>
       </div>
     </div>

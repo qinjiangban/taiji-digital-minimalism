@@ -34,14 +34,10 @@
   --tj-glass-2: rgba(255, 255, 255, 0.78);
   --tj-glass-3: rgba(250, 250, 248, 0.86);
 
-  /* 离火 Ember —— 同一次设计只能用一种预设 */
-  --tj-ember: #c4402c;
-  /* 用于文字时必须换用此值（标记用 --tj-ember 即可，不受对比度约束） */
-  --tj-ember-text: #c4402c;
-  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
-  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
-  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
-  --tj-ember-glow: 0 0 16px var(--tj-ember-45);
+  /* 标记 Mark —— 无彩：标记色即墨 1，靠反相取胜，不引入任何色相 */
+  --tj-mark: var(--tj-ink-1);
+  --tj-mark-6: color-mix(in oklab, var(--tj-ink-1) 6%, transparent);
+  --tj-mark-12: color-mix(in oklab, var(--tj-ink-1) 12%, transparent);
 
   /* 影 Shadow —— 全站唯一 */
   --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
@@ -106,8 +102,10 @@
   --tj-shadow: 0 16px 48px -16px rgba(0, 0, 0, 0.55);
   --tj-shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
   --tj-grain-opacity: 0.035;
-  /* 朱砂在暗场做文字时对比度不足，提亮一档 */
-  --tj-ember-text: #ca5341;
+  /* 标记色继承墨 1，双模自动反相：阴场为白点，阳场为黑点 */
+  --tj-mark: var(--tj-ink-1);
+  --tj-mark-6: color-mix(in oklab, var(--tj-ink-1) 6%, transparent);
+  --tj-mark-12: color-mix(in oklab, var(--tj-ink-1) 12%, transparent);
 
   color-scheme: dark;
 }
@@ -129,7 +127,7 @@
 }
 
 .yy ::selection {
-  background: var(--tj-ember-12);
+  background: var(--tj-mark-12);
   color: var(--tj-ink-1);
 }
 
@@ -193,33 +191,41 @@
 .tj-ink-1 { color: var(--tj-ink-1); }
 .tj-ink-2 { color: var(--tj-ink-2); }
 .tj-ink-3 { color: var(--tj-ink-3); }
-.tj-ember-text { color: var(--tj-ember); }
+.tj-mark-text { color: var(--tj-mark); }
 
 .tj-mono {
   font-family: var(--tj-font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 离火 ---------- */
-.tj-ember-dot {
+/* ---------- 标记（焦点） ---------- */
+.tj-mark-dot {
   display: inline-block;
   width: 6px;
   height: 6px;
   border-radius: var(--tj-r-full);
-  background: var(--tj-ember);
-  box-shadow: var(--tj-ember-glow);
+  background: var(--tj-mark);
   animation: tj-breathe var(--tj-dur-breath) ease-in-out infinite;
 }
 
-.tj-ember-dot--static {
+.tj-mark-dot--static {
   animation: none;
 }
 
-.tj-ember-line {
+.tj-mark-line {
   display: block;
   width: 40px;
   height: 1px;
-  background: var(--tj-ember);
+  background: var(--tj-mark);
+}
+
+/* 反相块：唯一的强焦点，全屏 ≤ 1 处 */
+.tj-mark-block {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tj-ink-1);
+  color: var(--tj-vessel-1);
 }
 
 @keyframes tj-breathe {
@@ -236,7 +242,7 @@
 
 /* ---------- 焦点 ---------- */
 .yy :focus-visible {
-  outline: 2px solid var(--tj-ember-45);
+  outline: 2px solid var(--tj-ink-1);
   outline-offset: 2px;
 }
 

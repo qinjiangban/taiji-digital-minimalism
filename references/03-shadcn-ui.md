@@ -27,7 +27,7 @@
 | `shadow-sm` / `shadow-md` / `shadow-lg` | 删除。需要浮起时用 `shadow-[var(--tj-shadow)]` |
 | `rounded-lg`（默认 8px） | 本主题下 `rounded-lg` = 20px，`rounded-sm` = 8px |
 | `bg-blue-600` | `bg-primary`（阴场白、阳场黑的反相按钮） |
-| `bg-red-500` | `text-destructive` 或 `bg-destructive`（映射到离火） |
+| `bg-red-500` | `text-destructive` 或 `bg-destructive`（映射到墨 1 + 符号） |
 
 ---
 
@@ -56,12 +56,10 @@
   --tj-glass: rgba(255, 255, 255, 0.62);
   --tj-glass-2: rgba(255, 255, 255, 0.78);
   --tj-glass-3: rgba(250, 250, 248, 0.86);
-  /* 离火 */
-  --tj-ember: #C4402C;
-  --tj-ember-text: #C4402C;   /* 文字用；标记用 --tj-ember */
-  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
-  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
-  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
+  /* 标记 · 无彩：即墨 1，靠反相取胜 */
+  --tj-mark: var(--tj-ink-1);
+  --tj-mark-6: color-mix(in oklab, var(--tj-ink-1) 6%, transparent);
+  --tj-mark-12: color-mix(in oklab, var(--tj-ink-1) 12%, transparent);
   /* 影 */
   --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.10);
   /* 动 */
@@ -82,10 +80,10 @@
   --muted-foreground: var(--tj-ink-3);
   --accent: color-mix(in oklab, var(--tj-ink-1) 5%, transparent);
   --accent-foreground: var(--tj-ink-1);
-  --destructive: var(--tj-ember);
+  --destructive: var(--tj-ink-1);
   --border: var(--tj-hairline);
   --input: var(--tj-hairline);
-  --ring: var(--tj-ember-45);
+  --ring: var(--tj-ink-1);
   --radius: 12px;
 
   color-scheme: light;
@@ -105,7 +103,6 @@
   --tj-glass: rgba(255, 255, 255, 0.045);
   --tj-glass-2: rgba(22, 23, 26, 0.72);
   --tj-glass-3: rgba(8, 9, 10, 0.80);
-  --tj-ember-text: #CA5341;   /* 阴场需提亮以达 4.5:1 */
   --tj-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 
   --background: var(--tj-field);
@@ -122,10 +119,10 @@
   --muted-foreground: var(--tj-ink-3);
   --accent: rgba(255, 255, 255, 0.05);
   --accent-foreground: var(--tj-ink-1);
-  --destructive: var(--tj-ember);
+  --destructive: var(--tj-ink-1);
   --border: var(--tj-hairline);
   --input: var(--tj-hairline);
-  --ring: var(--tj-ember-45);
+  --ring: var(--tj-ink-1);
   --radius: 12px;
 
   color-scheme: dark;
@@ -159,8 +156,7 @@
   --color-tj-ink-1: var(--tj-ink-1);
   --color-tj-ink-2: var(--tj-ink-2);
   --color-tj-ink-3: var(--tj-ink-3);
-  --color-tj-ember: var(--tj-ember);
-  --color-tj-ember-text: var(--tj-ember-text);
+  --color-tj-mark: var(--tj-mark);
   --color-tj-hairline: var(--tj-hairline);
 
   /* 圆角五档，覆盖 shadcn 默认的 calc 链 */
@@ -202,7 +198,7 @@
   }
 
   ::selection {
-    background: var(--tj-ember-12);
+    background: var(--tj-mark-12);
     color: var(--tj-ink-1);
   }
 
@@ -269,13 +265,12 @@
     border: 1px solid var(--tj-hairline);
   }
 
-  /* 阳中之阴：呼吸的能量点。一个界面只允许一个 */
-  .tj-ember-dot {
+  /* 阳中之阴：呼吸的标记点。一个界面只允许一个 */
+  .tj-mark-dot {
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: var(--tj-ember);
-    box-shadow: 0 0 16px var(--tj-ember-45);
+    background: var(--tj-mark);
     animation: tj-breathe 4s ease-in-out infinite;
   }
   @keyframes tj-breathe {
@@ -314,8 +309,8 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-tj-vessel-3",
         ghost: "text-tj-ink-2 hover:bg-accent hover:text-tj-ink-1",
         outline: "border border-border text-tj-ink-1 hover:bg-accent",
-        // 离火只做文字与浅底，永不做实心填充
-        ember: "text-tj-ember-text hover:bg-tj-ember-6",
+        // 强调只做墨 1 文字与极浅底，永不做实心填充
+        mark: "text-tj-ink-1 hover:bg-tj-mark-6",
         link: "text-tj-ink-1 underline-offset-4 hover:underline",
       },
       size: {
@@ -373,7 +368,7 @@ export function Input({ className, ...props }: React.ComponentProps<"input">) {
         "placeholder:text-tj-ink-3",
         "transition-colors duration-[120ms] ease-tai",
         "hover:border-[var(--tj-hairline-strong)]",
-        "focus-visible:outline-none focus-visible:border-[var(--tj-ember-45)] focus-visible:ring-2 focus-visible:ring-[var(--tj-ember-12)]",
+        "focus-visible:outline-none focus-visible:border-[var(--tj-ink-1)] focus-visible:ring-2 focus-visible:ring-[var(--tj-mark-12)]",
         "disabled:cursor-not-allowed disabled:opacity-40",
         className
       )}
@@ -409,13 +404,13 @@ export function Input({ className, ...props }: React.ComponentProps<"input">) {
 ### 3.5 Tabs
 
 ```tsx
-// 指示器用离火 2px 细线，不用胶囊填充
+// 指示器用墨 1 的 2px 细线，不用胶囊填充
 <TabsList className="h-10 gap-8 border-b border-border bg-transparent p-0">
   <TabsTrigger
     className={cn(
       "rounded-none border-b-2 border-transparent bg-transparent px-0 pb-3 pt-2",
       "text-[15px] text-tj-ink-2 transition-colors duration-[120ms]",
-      "data-[state=active]:border-tj-ember data-[state=active]:text-tj-ink-1"
+      "data-[state=active]:border-tj-ink-1 data-[state=active]:text-tj-ink-1"
     )}
   >
 ```
@@ -425,7 +420,7 @@ export function Input({ className, ...props }: React.ComponentProps<"input">) {
 ```tsx
 // 胶囊 + 浅底 + 无边框
 <span className="inline-flex h-6 items-center gap-1.5 rounded-full bg-secondary px-2.5 text-[12px] font-medium text-tj-ink-2">
-  <span className="tj-ember-dot size-1.5" /> 进行中
+  <span className="tj-mark-dot size-1.5" /> 进行中
 </span>
 ```
 
@@ -511,14 +506,14 @@ export function YinYangToggle() {
 
 ## 六、八个必须知道的坑
 
-1. **`--accent` 不是品牌色。** shadcn 的 `--accent` 语义是「悬停/选中背景面」。品牌色请用 `--tj-ember` 或 `--primary`。把品牌色塞进 `--accent` 会导致所有 hover 变成彩色的。
+1. **`--accent` 不是品牌色。** shadcn 的 `--accent` 语义是「悬停/选中背景面」。本系统没有品牌色，强调只用 `--primary`（墨 1）。把任何色相塞进 `--accent` 会导致所有 hover 变彩，直接违规。
 2. **玻璃的祖先不能有 `filter` / `opacity < 1` / `transform` 动画。** 否则 `backdrop-filter` 会失效或错位。玻璃不要放进正在做 `transform` 动画的容器里。
 3. **Safari 必须写 `-webkit-backdrop-filter`。** 两行都要。
 4. **`overflow: hidden` + 圆角 + 内部滚动**会让玻璃边缘出现硬切。用外层 `isolate`，内容区单独 `overflow-y-auto`。
 5. **hairline 不要用实色。** `border-gray-200` 在暗场会变成一条亮边。永远用 `rgba` 变量。
 6. **不要在 `--radius` 上做 calc 链。** shadcn 默认 `--radius-lg: var(--radius)`，本系统直接给固定 px，避免出现 6px/10px 这类不在五档内的值。
 7. **`bg-primary` 在阴场是白色，在阳场是黑色。** 这是刻意的反相逻辑（Apple 式）。若业务需要「永远是黑色按钮」，用 `bg-tj-ink-1 text-tj-vessel-1` 并接受它在暗场消失——通常不该这样做。
-8. **离火当文字用时必须换成 `--tj-ember-text`。** `--tj-ember` 是标记色（点、线、环），在暗场只有 3.91:1，直接拿来写文字会不合格。Tailwind 里分别是 `text-tj-ember`（标记）与 `text-tj-ember-text`（文字）。
+8. **不存在「标记色 / 文字色」双值。** 无彩版里标记色就是墨 1，文字与点线同值，双模自动反相。若你从旧版迁移，`--tj-ember*` 一律删掉，换成 `--tj-mark*`。
 
 ---
 
@@ -541,7 +536,7 @@ module.exports = {
           field: "var(--tj-field)",
           vessel: { 1: "var(--tj-vessel-1)", 2: "var(--tj-vessel-2)", 3: "var(--tj-vessel-3)" },
           ink: { 1: "var(--tj-ink-1)", 2: "var(--tj-ink-2)", 3: "var(--tj-ink-3)" },
-          ember: "var(--tj-ember)",
+          mark: "var(--tj-mark)",
         },
       },
       borderRadius: { sm: "8px", DEFAULT: "12px", md: "12px", lg: "20px", xl: "28px" },
@@ -558,7 +553,7 @@ module.exports = {
 ## 八、验收命令
 
 ```bash
-# 扫违规：色相数、圆角数、字重数、禁用类名
+# 扫违规：色相（应为 0）、圆角数、字重数、禁用类名
 python scripts/taiji.py audit ./src --strict
 
 # 校验对比度

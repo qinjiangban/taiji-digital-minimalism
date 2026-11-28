@@ -53,13 +53,15 @@
 
 ```
 场       92%
-器        6%
-离火     ≤2%
+器        7%
+墨 1 标记 ≤1%
 ```
 
 这不是建议，是硬指标。任何一张品牌图，先按这个比例铺，再往里加内容。
 
-自检方法：把图导出为 64×64 缩略图，肉眼估计离火色块占比。超过 2%，去掉一些。
+注意第三个是**明度**贡献，不是颜色：无彩版没有能量色，标记点只是墨 1 的一个 4–6px 实心圆。场与器之间靠墨阶拉开，靠的是明度差，而明度差必须可测。
+
+自检方法：把图导出为 64×64 缩略图。全图应只呈现灰阶；再把缩略图转成灰度，若此时仍能立刻找到那个点，就算合格。找不到，说明明度差不够，回到场与器的取值重算。
 
 ---
 
@@ -100,7 +102,7 @@
 ### 报告 / 白皮书封面
 - 上半 2/3 场，下半 1/3 器（或反之）。
 - 标题左对齐，基线落在黄金分割处（距顶 38%）。
-- 只放一个离火元素：一个点，或一条 1px 竖线。
+- 只放一个标记元素：一个墨 1 实心点，或一条 1px 墨 1 竖线。
 
 ### 名片
 - 90×54mm，单面场色，单面器色。
@@ -110,7 +112,7 @@
 ### PPT / 提案
 - 16:9，边距 64px，标题区高 96px。
 - 每页一个主张（一句话），不超过 20 字。
-- 图表用黑灰阶 + 一处离火高亮「你想让观众看的那个数」。
+- 图表用黑灰阶 + 一处墨 1 反相高亮「你想让观众看的那个数」（其余降至墨 2/墨 3）。
 - 禁：彩色图标、圆角卡片堆叠、渐变背景、阴影。
 
 ---
@@ -119,7 +121,7 @@
 
 | 项 | 规定 |
 |---|---|
-| 饱和度 | 降 60–90%，只保留一处暖色 |
+| 饱和度 | 降至 0（完全去彩）。只靠明度与颗粒分层 |
 | 对比 | 提黑位，压高光（不要死白） |
 | 颗粒 | 加 3–5% 胶片颗粒，与界面一致 |
 | 暗角 | 轻微 `radial-gradient`，中心亮、边缘暗 15–35% |
@@ -144,7 +146,7 @@
 ```
 monochrome near-black field #08090A, single soft light source from upper left,
 frosted glass material, generous negative space 60%, fine 35mm film grain,
-subtle atmospheric haze, editorial minimalism, muted warm ember accent only,
+subtle atmospheric haze, editorial minimalism, pure monochrome greyscale,
 no text, no letters, no watermark, no logo, no neon, no purple gradient,
 no rainbow, no glossy 3D render, no cartoon
 ```
@@ -154,7 +156,7 @@ no rainbow, no glossy 3D render, no cartoon
 **A. 品牌主视觉（4:5）**
 ```
 a single perfect circle of frosted glass floating in an infinite near-black void,
-one thin warm ember light grazing its lower edge, volumetric haze,
+one thin cool white light grazing its lower edge, volumetric haze,
 centered composition with 65% negative space, ultra minimal, cinematic still,
 --ar 4:5
 ```
@@ -162,7 +164,7 @@ centered composition with 65% negative space, ultra minimal, cinematic still,
 **B. 产品界面氛围图（16:9）**
 ```
 a dark minimal software interface floating in space, thin 1px hairlines,
-frosted glass panels layered two deep, one small amber status dot,
+frosted glass panels layered two deep, one small white status dot,
 soft top light, deep shadows, calm and orderly, no text,
 shot on 85mm, shallow depth of field, --ar 16:9
 ```
@@ -178,7 +180,7 @@ traditional Chinese ink painting meets Swiss minimalism, no text, --ar 3:4
 ```
 vertical composition, deep charcoal field, a human silhouette from behind
 facing a faint circular light, heavy negative space at top for title,
-film grain, teal-free monochrome with one ember highlight,
+film grain, strict monochrome with one bright highlight,
 no text, no face visible, --ar 9:16
 ```
 

@@ -79,36 +79,35 @@ export const Vessel = React.forwardRef<HTMLDivElement, VesselProps>(
 Vessel.displayName = "Vessel";
 
 /* ------------------------------------------------------------------ */
-/* 离火 EmberDot —— 阳中之阴                                           */
+/* 标记 MarkDot —— 阳中之阴（无彩：靠反相明度，不靠颜色）              */
 /* ------------------------------------------------------------------ */
 
-export interface EmberDotProps extends React.HTMLAttributes<HTMLSpanElement> {
+export interface MarkDotProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** 直径，默认 6。禁止超过 6 */
   size?: number;
   /** 是否呼吸。一个界面只允许一个呼吸点 */
   breathe?: boolean;
 }
 
-export function EmberDot({
+export function MarkDot({
   size = 6,
   breathe = true,
   className,
   style,
   ...props
-}: EmberDotProps) {
+}: MarkDotProps) {
   return (
     <span
       aria-hidden
       className={cx(
         "inline-block shrink-0 rounded-full",
-        breathe && "tj-ember-dot",
+        breathe && "tj-mark-dot",
         className
       )}
       style={{
         width: size,
         height: size,
-        background: "var(--tj-ember)",
-        boxShadow: "0 0 16px var(--tj-ember-45)",
+        background: "var(--tj-mark)",
         ...style,
       }}
       {...props}
@@ -212,7 +211,7 @@ export function SpecimenCard() {
   return (
     <Vessel className="max-w-[420px] p-6">
       <div className="flex items-center gap-2">
-        <EmberDot />
+        <MarkDot />
         <span
           className="text-[12px] font-medium uppercase"
           style={{ letterSpacing: "0.08em", color: "var(--tj-ink-3)" }}

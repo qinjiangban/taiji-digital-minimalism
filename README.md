@@ -45,16 +45,17 @@
 **直接用**
 把 [`SKILL.md`](./SKILL.md) 的内容贴给任何模型，它就能按这套规范工作。
 
-## 四条硬指标
+## 五条硬指标
 
-判断一个界面是否合规，先看这四个数：
+判断一个界面是否合规，先看这五个数：
 
 | 指标 | 上限 |
 |---|---|
-| 能量色面积 | ≤ 2% |
+| 色相数量 | 0 |
+| 一屏焦点 | 1 |
+| 反相焦点面积 | ≤ 2% |
 | 首屏留白 | ≥ 40% |
 | 字重种类 | ≤ 3 |
-| 一屏焦点 | 1 |
 
 ## 里面有什么
 
@@ -74,7 +75,7 @@ taiji-digital-minimalism/
 ├── assets/
 │   ├── tokens.css            双模 token，可直接引入
 │   ├── shadcn-globals.css    替换即用的主题文件
-│   ├── glass.tsx             Field / Vessel / EmberDot / YinYangToggle
+│   ├── glass.tsx             Field / Vessel / MarkDot / YinYangToggle
 │   ├── taiji-mark.svg        负空间太极标
 │   ├── taiji-grid.svg        构图网格
 │   ├── logo.png              品牌标 1:1
@@ -94,12 +95,12 @@ taiji-digital-minimalism/
 
 ```bash
 # 生成双模 token，并输出对比度报告
-python scripts/taiji.py tokens --preset danhuo --out tokens.css
+python scripts/taiji.py tokens --out tokens.css
 
 # 校验任意前景 / 背景的对比度
 python scripts/taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
 
-# 扫描项目违规：色相超预算 / 非法圆角 / 700+ 字重
+# 扫描项目违规：出现色相 / 非法圆角 / 700+ 字重
 python scripts/taiji.py audit ./src --strict
 ```
 

@@ -25,12 +25,10 @@
   --tj-glass: rgba(255, 255, 255, 0.62);
   --tj-glass-2: rgba(255, 255, 255, 0.78);
   --tj-glass-3: rgba(250, 250, 248, 0.86);
-  --tj-ember: #c4402c;
-  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
-  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
-  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
-  /* 离火用于文字时的取值（标记用 --tj-ember 即可） */
-  --tj-ember-text: #c4402c;
+  /* 标记 · 无彩：即墨 1，靠反相取胜 */
+  --tj-mark: var(--tj-ink-1);
+  --tj-mark-6: color-mix(in oklab, var(--tj-ink-1) 6%, transparent);
+  --tj-mark-12: color-mix(in oklab, var(--tj-ink-1) 12%, transparent);
   --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
 
   /* shadcn 语义 */
@@ -48,10 +46,10 @@
   --muted-foreground: var(--tj-ink-3);
   --accent: color-mix(in oklab, var(--tj-ink-1) 5%, transparent);
   --accent-foreground: var(--tj-ink-1);
-  --destructive: var(--tj-ember);
+  --destructive: var(--tj-ink-1);
   --border: var(--tj-hairline);
   --input: var(--tj-hairline);
-  --ring: var(--tj-ember-45);
+  --ring: var(--tj-ink-1);
   --radius: 12px;
 
   color-scheme: light;
@@ -71,11 +69,9 @@
   --tj-glass: rgba(255, 255, 255, 0.045);
   --tj-glass-2: rgba(22, 23, 26, 0.72);
   --tj-glass-3: rgba(8, 9, 10, 0.8);
-  --tj-ember: #c4402c;
-  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
-  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
-  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
-  --tj-ember-text: #ca5341;
+  --tj-mark: var(--tj-ink-1);
+  --tj-mark-6: color-mix(in oklab, var(--tj-ink-1) 6%, transparent);
+  --tj-mark-12: color-mix(in oklab, var(--tj-ink-1) 12%, transparent);
   --tj-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 
   --background: var(--tj-field);
@@ -92,10 +88,10 @@
   --muted-foreground: var(--tj-ink-3);
   --accent: rgba(255, 255, 255, 0.05);
   --accent-foreground: var(--tj-ink-1);
-  --destructive: var(--tj-ember);
+  --destructive: var(--tj-ink-1);
   --border: var(--tj-hairline);
   --input: var(--tj-hairline);
-  --ring: var(--tj-ember-45);
+  --ring: var(--tj-ink-1);
   --radius: 12px;
 
   color-scheme: dark;
@@ -129,8 +125,7 @@
   --color-tj-ink-1: var(--tj-ink-1);
   --color-tj-ink-2: var(--tj-ink-2);
   --color-tj-ink-3: var(--tj-ink-3);
-  --color-tj-ember: var(--tj-ember);
-  --color-tj-ember-text: var(--tj-ember-text);
+  --color-tj-mark: var(--tj-mark);
 
   /* 圆角五档：覆盖 shadcn 的 calc 链，避免出现 6/10px 这类非法值 */
   --radius-sm: 8px;
@@ -175,7 +170,7 @@
   }
 
   ::selection {
-    background: var(--tj-ember-12);
+    background: var(--tj-mark-12);
     color: var(--tj-ink-1);
   }
 
@@ -261,17 +256,16 @@
     border: 1px solid var(--tj-hairline);
   }
 
-  /* 离火 */
-  .tj-ember-dot {
+  /* 标记：唯一的强焦点，只做点与线 */
+  .tj-mark-dot {
     display: inline-block;
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: var(--tj-ember);
-    box-shadow: 0 0 16px var(--tj-ember-45);
+    background: var(--tj-mark);
     animation: tj-breathe 4s ease-in-out infinite;
   }
-  .tj-ember-dot-static {
+  .tj-mark-dot-static {
     animation: none;
   }
   @keyframes tj-breathe {

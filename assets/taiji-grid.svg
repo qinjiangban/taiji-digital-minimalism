@@ -63,9 +63,9 @@
     <line x1="340" y1="412" x2="340" y2="428" />
   </g>
 
-  <!-- 呼吸点：黄金分割 × 三分 交点 -->
-  <circle cx="433.33" cy="337.4" r="12" fill="#C4402C" opacity="0.10" />
-  <circle cx="433.33" cy="337.4" r="3" fill="#C4402C" />
+  <!-- 焦点标记：黄金分割 × 三分 交点（墨 1，无彩） -->
+  <circle cx="433.33" cy="337.4" r="12" fill="#121316" opacity="0.10" />
+  <circle cx="433.33" cy="337.4" r="3" fill="#121316" />
 
   <!-- 标注 -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#6C6D71" letter-spacing="1">

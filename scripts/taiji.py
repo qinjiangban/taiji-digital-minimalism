@@ -3,14 +3,14 @@
 Taiji Digital Minimalism CLI · 版本见 SKILL.md
 
 用法:
-    python taiji.py tokens --preset danhuo --out tokens.css
+    python taiji.py tokens --out tokens.css
     python taiji.py tokens --format json --out tokens.json
     python taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
     python taiji.py audit ./src
     python taiji.py audit ./src --strict
 
 子命令:
-    tokens    生成双模设计 token（CSS 或 JSON），并输出对比度报告
+    tokens    生成双模设计 token（CSS 或 JSON，无彩版），并输出对比度报告
     contrast  计算 WCAG 对比度
     audit     扫描代码中的违规：色相超预算、非法圆角/字重、禁用类名
 """
@@ -57,12 +57,6 @@ DARK = {
     "glass": "rgba(255,255,255,0.045)",
     "glass-2": "rgba(22,23,26,0.72)",
     "glass-3": "rgba(8,9,10,0.80)",
-}
-
-PRESETS = {
-    "zhusha": ("#C4402C", "朱砂 · 传统克制的红"),
-    "danhuo": ("#EA7411", "丹火 · 暖而有生命力"),
-    "shiqing": ("#35586E", "石青 · 冷而理性"),
 }
 
 SCALE = {
@@ -196,22 +190,6 @@ def mix_hex(color: str, target: str, t: float) -> str:
     return to_hex(tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3)))
 
 
-def derive_text_accent(accent: str, field: str, target: float = 4.5) -> str:
-    """把能量色朝黑/白方向混合，直到在场色上达到 target 对比度。
-
-    离火用于「标点」时不需要满足文字对比度；用于「文字」时必须有独立取值。
-    亮场往黑混，暗场往白混。
-    """
-    if contrast_ratio(accent, field) >= target:
-        return accent.upper()
-    toward = "#000000" if luminance(parse_color(field)[:3]) > 0.5 else "#FFFFFF"
-    for i in range(1, 101):
-        candidate = mix_hex(accent, toward, i / 100)
-        if contrast_ratio(candidate, field) >= target:
-            return candidate.upper()
-    return toward
-
-
 def skill_version() -> str:
     """从 SKILL.md 读取版本号，避免在脚本里重复写死。"""
     here = Path(__file__).resolve().parent
@@ -226,31 +204,22 @@ def skill_version() -> str:
     return "0.0.0"
 
 
-def build_tokens(accent: str) -> dict:
+def build_tokens() -> dict:
     return {
         "meta": {
             "system": "太极数字极简主义的设计哲学理念",
             "version": skill_version(),
-            "accent": accent.upper(),
             "scale": SCALE,
         },
-        "light": {
-            **LIGHT,
-            "ember": accent.upper(),
-            "ember-text": derive_text_accent(accent, LIGHT["field"]),
-        },
-        "dark": {
-            **DARK,
-            "ember": accent.upper(),
-            "ember-text": derive_text_accent(accent, DARK["field"]),
-        },
+        "light": {**LIGHT},
+        "dark": {**DARK},
     }
 
 
 CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 taiji.py 生成
-   离火: {accent}   生成时间: {stamp}
+   生成时间: {stamp}
    ------------------------------------------------------------
-   纪律：项目内不得出现此文件之外的 hex 值。
+   纪律：项目内不得出现此文件之外的 hex 值；全场无彩（无能量色）。
    ============================================================ */
 
 :root {{
@@ -271,13 +240,6 @@ CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 taiji.
   --tj-glass: {l_glass};
   --tj-glass-2: {l_glass2};
   --tj-glass-3: {l_glass3};
-  /* 离火 */
-  --tj-ember: {accent};
-  --tj-ember-text: {l_ember_text};
-  --tj-ember-6: color-mix(in oklab, var(--tj-ember) 6%, transparent);
-  --tj-ember-12: color-mix(in oklab, var(--tj-ember) 12%, transparent);
-  --tj-ember-45: color-mix(in oklab, var(--tj-ember) 45%, transparent);
-
   /* 影 · 全站唯一 */
   --tj-shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.10);
   --tj-shadow-float: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
@@ -315,7 +277,6 @@ CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 taiji.
   --tj-glass: {d_glass};
   --tj-glass-2: {d_glass2};
   --tj-glass-3: {d_glass3};
-  --tj-ember-text: {d_ember_text};
   --tj-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
 
   color-scheme: dark;
@@ -323,16 +284,10 @@ CSS_TEMPLATE = """/* 太极数字极简主义的设计哲学理念 · 由 taiji.
 """
 
 
-def render_css(accent: str) -> str:
+def render_css() -> str:
     from datetime import datetime
 
-    l_ember_text = derive_text_accent(accent, LIGHT["field"])
-    d_ember_text = derive_text_accent(accent, DARK["field"])
-
     return CSS_TEMPLATE.format(
-        accent=accent.upper(),
-        l_ember_text=l_ember_text,
-        d_ember_text=d_ember_text,
         stamp=datetime.now().strftime("%Y-%m-%d %H:%M"),
         l_field=LIGHT["field"],
         l_v1=LIGHT["vessel-1"],
@@ -361,19 +316,18 @@ def render_css(accent: str) -> str:
     )
 
 
-def contrast_report(accent: str) -> str:
+def contrast_report() -> str:
     rows = []
     for mode, pal, label in (("阴场", DARK, "dark"), ("阳场", LIGHT, "light")):
         rows.append(f"\n  {mode}（{label}）")
         field = pal["field"]
-        text_accent = derive_text_accent(accent, field)
         pairs = [
             ("墨 1 / 场", pal["ink-1"], field),
             ("墨 2 / 场", pal["ink-2"], field),
             ("墨 3 / 场", pal["ink-3"], field),
             ("墨 2 / 器一", pal["ink-2"], pal["vessel-1"]),
             ("墨 3 / 器一", pal["ink-3"], pal["vessel-1"]),
-            ("离火文字 / 场", text_accent, field),
+            ("墨 1 / 器三（强调对）", pal["ink-1"], pal["vessel-3"]),
         ]
         for name, fg, bg in pairs:
             try:
@@ -382,27 +336,14 @@ def contrast_report(accent: str) -> str:
                 continue
             rows.append(f"    {_pad(name, 24)}{r:>5.2f}:1   {verdict(r)}")
 
-        mark = contrast_ratio(accent, field)
-        rows.append(f"    {_pad('离火标记 / 场', 24)}{mark:>5.2f}:1   装饰 · 不适用文字")
     return "\n".join(rows)
 
 
 def cmd_tokens(args: argparse.Namespace) -> int:
-    accent = args.accent
-    if not accent:
-        preset = PRESETS.get(args.preset)
-        if not preset:
-            print(f"未知预设: {args.preset}，可选: {', '.join(PRESETS)}", file=sys.stderr)
-            return 2
-        accent = preset[0]
-    if not parse_color(accent):
-        print(f"无法解析颜色: {accent}", file=sys.stderr)
-        return 2
-
     content = (
-        json.dumps(build_tokens(accent), ensure_ascii=False, indent=2)
+        json.dumps(build_tokens(), ensure_ascii=False, indent=2)
         if args.format == "json"
-        else render_css(accent)
+        else render_css()
     )
 
     if args.out:
@@ -416,7 +357,7 @@ def cmd_tokens(args: argparse.Namespace) -> int:
     else:
         print(content)
 
-    print("\n对比度自检" + contrast_report(accent), file=sys.stderr)
+    print("\n对比度自检" + contrast_report(), file=sys.stderr)
     return 0
 
 
@@ -473,8 +414,8 @@ BANNED = {
     r"\bfont-(?:bold|extrabold|black)\b": "系统上限 600，禁用 bold 及以上",
 }
 
-# 三个合法能量色的色相中心
-ACCENT_HUES = [(8, "朱砂"), (27, "丹火"), (203, "石青")]
+# 无彩版：全系统不存在能量色，出现色相即违规
+ACCENT_HUES = []
 
 ALLOWED_HEX = set()
 for _pal in (LIGHT, DARK):
@@ -482,10 +423,6 @@ for _pal in (LIGHT, DARK):
         p = parse_color(_v)
         if p:
             ALLOWED_HEX.add(to_hex((p[0], p[1], p[2])).upper())
-for _h, _ in PRESETS.values():
-    ALLOWED_HEX.add(_h.upper())
-    ALLOWED_HEX.add(derive_text_accent(_h, LIGHT["field"]))
-    ALLOWED_HEX.add(derive_text_accent(_h, DARK["field"]))
 
 # 系统内部的合法取值：反相文字、K 值印刷近似
 ALLOWED_HEX |= {"#FAFAF8", "#0A0B0C", "#333333", "#666666"}
@@ -591,23 +528,18 @@ def cmd_audit(args: argparse.Namespace) -> int:
                 value = shadow.group(1)
                 if (
                     "var(--tj-shadow" not in value
-                    and "var(--tj-ember" not in value
                     and "inset" not in value
                     and "none" not in value
                 ):
                     warnings.append(f"{where}  非系统阴影，全站只允许一条")
 
-    # ---- 色相预算 ----
+    # ---- 无彩校验（硬性） ----
     families = {k: v for k, v in hues.items() if v}
-    foreign = {k: v for k, v in families.items() if k.startswith("其他")}
-    if foreign:
-        issues.append("出现非能量色色相（只允许朱砂 / 丹火 / 石青三者之一）")
-        for k in sorted(foreign):
-            for sample in foreign[k][:3]:
+    if families:
+        issues.append("出现彩色（无彩版禁止任何能量色 / 色相）")
+        for k in sorted(families):
+            for sample in families[k][:3]:
                 issues.append(f"    ↳ {k} · {sample}")
-    known = [k for k in families if not k.startswith("其他")]
-    if len(known) > 1:
-        issues.append(f"同时出现多种能量色（{' / '.join(known)}），同一次设计只能选一种")
 
     # ---- 非法圆角 ----
     allowed_radius_tokens = {"8px", "12px", "20px", "28px", "999px", "0", "0px",
@@ -671,9 +603,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_tokens = sub.add_parser("tokens", help="生成设计 token")
-    p_tokens.add_argument("--preset", default="zhusha", choices=list(PRESETS), help="离火预设")
-    p_tokens.add_argument("--accent", help="自定义离火色，如 #EA7411")
+    p_tokens = sub.add_parser("tokens", help="生成设计 token（无彩版）")
     p_tokens.add_argument("--format", default="css", choices=["css", "json"])
     p_tokens.add_argument("--out", help="输出文件路径")
     p_tokens.set_defaults(func=cmd_tokens)
