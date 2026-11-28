@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="tjIconTitle">
+  <title id="tjIconTitle">太极数字极简主义 · 应用图标</title>
+  <desc>应用图标 = 场 + 标。底为暗场 #08090A 圆角方块（r=116），标为墨 1 白。裸标在浅底上白鱼与底同色、读不出太极，所以图标必须自带「场」：白色为阴鱼，负空间露出暗场为阳鱼，两鱼各有其色，鱼眼一为洞一为实点。</desc>
+
+  <!-- 边界：暗场在深色底上会融掉，用一条 hairline 交代轮廓（对应「界」这一层） -->
+  <rect x="0.5" y="0.5" width="511" height="511" rx="115.5" ry="115.5" fill="#08090A" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- 太极标：viewBox 内中心 (100,100)、直径 176；缩放到占图标 62% 并居中 -->
+  <g transform="translate(256,256) scale(1.80) translate(-100,-100)">
+    <path fill="#FFFFFF" fill-rule="evenodd" d="
+      M100,100
+      A44,44 0 0 0 100,12
+      A88,88 0 0 1 100,188
+      A44,44 0 0 1 100,100
+      Z
+      M114.6,144
+      a14.6,14.6 0 1 0 -29.2,0
+      a14.6,14.6 0 1 0 29.2,0
+      Z
+      M114.6,56
+      a14.6,14.6 0 1 0 -29.2,0
+      a14.6,14.6 0 1 0 29.2,0
+      Z
+    "/>
+  </g>
+</svg>

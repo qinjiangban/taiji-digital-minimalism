@@ -76,9 +76,12 @@ taiji-digital-minimalism/
 │   ├── tokens.css            双模 token，可直接引入
 │   ├── shadcn-globals.css    替换即用的主题文件
 │   ├── glass.tsx             Field / Vessel / MarkDot / YinYangToggle
-│   ├── taiji-mark.svg        负空间太极标
+│   ├── taiji-mark.svg        负空间太极标（currentColor）
+│   ├── taiji-compact.svg     ≤24px 简化标（月相形）
 │   ├── taiji-grid.svg        构图网格
-│   ├── logo.png              品牌标 1:1
+│   ├── logo.png              品牌标 · 浅底
+│   ├── logo-dark.png         品牌标 · 暗底
+│   ├── logo-compact.png      简化标位图
 │   └── showcase.html         全系统演示页
 ├── scripts/
 │   └── taiji.py              tokens / contrast / audit
