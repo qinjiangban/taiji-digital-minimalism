@@ -1,14 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="tjMarkTitle">
   <title id="tjMarkTitle">太极数字极简主义 · 负空间太极标</title>
-  <desc>以单线勾勒太极分界，一点为阳中之阴。fill 与 stroke 使用 currentColor，可随文字色继承。</desc>
+  <desc>标准负空间构造（references/05-brand-graphic.md §2.1）：主圆 D=176；上下两个 r=44 小圆构成 S 分界；两个 r=D/12≈14.6 鱼眼分居小圆心。单一路径 fill="currentColor"，fill-rule="evenodd"——阴鱼为填充，阳鱼为背景负空间，鱼眼一为洞、一为实点。</desc>
 
-  <!-- 外圆 -->
-  <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="10" />
-
-  <!-- S 形分界：上弧向右、下弧向左 -->
-  <path d="M100,12 A44,44 0 0 1 100,100 A44,44 0 0 0 100,188"
-        fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
-
-  <!-- 阳中之阴 -->
-  <circle cx="100" cy="56" r="14" fill="currentColor" />
+  <!-- 单路径负空间太极：
+       阴鱼 = 主圆右半 − 上小圆 + 下小圆（fill）
+       阳鱼 = 其余（背景透出）
+       白眼 = 下小圆心 (100,144) 的洞
+       黑眼 = 上小圆心 (100,56) 的实点 -->
+  <path fill="currentColor" fill-rule="evenodd" d="
+    M100,100
+    A44,44 0 0 0 100,12
+    A88,88 0 0 1 100,188
+    A44,44 0 0 1 100,100
+    Z
+    M114.6,144
+    a14.6,14.6 0 1 0 -29.2,0
+    a14.6,14.6 0 1 0 29.2,0
+    Z
+    M114.6,56
+    a14.6,14.6 0 1 0 -29.2,0
+    a14.6,14.6 0 1 0 29.2,0
+    Z
+  "/>
 </svg>

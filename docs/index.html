@@ -13,6 +13,7 @@
 <link rel="icon" href="./logo.png" />
 <style>
   /* ───────── tokens ───────── */
+  /* 阴 · Dark（默认） */
   :root {
     --field: #08090a;
     --v1: #101113;
@@ -24,12 +25,41 @@
     --hair: rgba(255, 255, 255, 0.08);
     --hair-strong: rgba(255, 255, 255, 0.14);
     --glass: rgba(255, 255, 255, 0.045);
+    --glass2: rgba(255, 255, 255, 0.07);
     --ember: #ea7411;
     --ember-text: #ea7411;
     --ember-6: rgba(234, 116, 17, 0.06);
     --ember-12: rgba(234, 116, 17, 0.12);
     --ember-45: rgba(234, 116, 17, 0.42);
     --shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.55);
+    --field-noise: 0.035;
+    --chart-dim: #1f2125;
+    --code-bg: #0b0c0e;
+  }
+  /* 阳 · Light（html.light 时生效，取值与 assets/tokens.css 一致） */
+  html.light {
+    --field: #f7f6f3;
+    --v1: #ffffff;
+    --v2: #fbfaf8;
+    --v3: #f1f0ec;
+    --ink1: #121316;
+    --ink2: #5c5d61;
+    --ink3: #6c6d71;
+    --hair: rgba(18, 19, 22, 0.07);
+    --hair-strong: rgba(18, 19, 22, 0.12);
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass2: rgba(255, 255, 255, 0.78);
+    --ember: #c4402c;
+    --ember-text: #c4402c;
+    --ember-6: rgba(196, 64, 44, 0.06);
+    --ember-12: rgba(196, 64, 44, 0.12);
+    --ember-45: rgba(196, 64, 44, 0.42);
+    --shadow: 0 16px 48px -16px rgba(18, 19, 22, 0.1);
+    --field-noise: 0.02;
+    --chart-dim: #f1f0ec;
+    --code-bg: #fbfaf8;
+  }
+  html {
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
     --sans: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC",
@@ -39,6 +69,8 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  html.light { color-scheme: light; }
+  html.dark { color-scheme: dark; }
 
   body {
     background: var(--field);
@@ -48,6 +80,7 @@
     -moz-osx-font-smoothing: grayscale;
     line-height: 1.5;
     overflow-x: hidden;
+    transition: background-color 320ms var(--ease), color 320ms var(--ease);
   }
 
   body::after {
@@ -56,7 +89,7 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: var(--field-noise);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
     mix-blend-mode: overlay;
   }
@@ -83,6 +116,7 @@
     -webkit-backdrop-filter: blur(24px) saturate(180%);
     backdrop-filter: blur(24px) saturate(180%);
     z-index: 50;
+    transition: background-color 320ms var(--ease), border-color 320ms var(--ease);
   }
   .brand { display: flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: 0.04em; }
   .brand svg { width: 18px; height: 18px; display: block; }
@@ -101,6 +135,27 @@
   }
   .gh:hover { color: var(--ink1); background: var(--glass); }
   .gh svg { width: 15px; height: 15px; display: block; }
+
+  /* ───────── 主题切换（阴阳两态） ───────── */
+  .theme-toggle {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink2);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .theme-toggle:hover { color: var(--ink1); }
+  .theme-toggle svg { position: absolute; width: 15px; height: 15px; transition: transform 480ms var(--ease), opacity 240ms var(--ease); }
+  .theme-toggle .moon { transform: scale(1); opacity: 1; }
+  .theme-toggle .sun { transform: scale(0.4) rotate(-90deg); opacity: 0; }
+  html.light .theme-toggle .moon { transform: scale(0.4) rotate(90deg); opacity: 0; }
+  html.light .theme-toggle .sun { transform: scale(1) rotate(0deg); opacity: 1; }
 
   .pill {
     height: 34px;
@@ -150,7 +205,9 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(234, 116, 17, 0.10), transparent 62%);
     filter: blur(10px);
+    transition: opacity 320ms var(--ease);
   }
+  html.light .glow { opacity: 0.5; }
 
   .dot-live {
     position: absolute;
@@ -274,9 +331,10 @@
   .frame {
     border: 1px solid var(--hair);
     border-radius: 20px;
-    background: #0b0c0e;
+    background: var(--code-bg);
     overflow: hidden;
     box-shadow: var(--shadow);
+    transition: background-color 320ms var(--ease);
   }
   .frame-bar {
     height: 44px;
@@ -374,7 +432,7 @@
   .chart { height: 150px; margin-top: 20px; display: flex; align-items: flex-end; gap: 5px; }
   .chart i {
     flex: 1;
-    background: var(--v3);
+    background: var(--chart-dim);
     border-radius: 2px 2px 0 0;
     display: block;
   }
@@ -443,7 +501,67 @@
   .t2 { font-size: clamp(30px, 4.4vw, 56px); font-weight: 300; line-height: 1.05; }
   .t3 { font-size: clamp(20px, 2.4vw, 28px); font-weight: 400; line-height: 1.3; color: var(--ink2); }
 
-  /* ───────── 组件 ───────── */
+  /* ───────── 组件 · 代码 双视图（shadcn 式 Tabs） ───────── */
+  .tabs-bar { display: flex; gap: 4px; margin-bottom: 14px; width: fit-content; }
+  .tabs-bar button {
+    height: 32px; padding: 0 16px;
+    border-radius: 8px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink3);
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 120ms var(--ease), background-color 120ms var(--ease), border-color 120ms var(--ease);
+  }
+  .tabs-bar button:hover { color: var(--ink1); }
+  .tabs-bar button.on { background: var(--v2); color: var(--ink1); border-color: transparent; }
+  .tabs-bar button svg { width: 13px; height: 13px; opacity: 0.8; }
+
+  .comp-stage { border: 1px solid var(--hair); border-radius: 16px; background: var(--v1); overflow: hidden; padding: 24px; min-height: 120px; transition: background-color 320ms var(--ease); }
+  .comp-stage.hide { display: none; }
+
+  .code-stage { border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; display: none; background: var(--code-bg); transition: background-color 320ms var(--ease); }
+  .code-stage.show { display: block; }
+  .code-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .code-head span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--ink3); }
+  .code-head .copy {
+    margin-left: auto;
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink1);
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .code-head .copy:hover { background: var(--glass); }
+  .code-head .copy.done { background: var(--ink1); color: var(--field); border-color: transparent; }
+  .code-stage pre {
+    padding: 24px 26px 28px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--ink2);
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .code-stage pre .cl { color: var(--ink3); }
+  .code-stage pre .kw { color: var(--ember-text); }
+
+  /* ───────── 组件瓦片 ───────── */
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .tile {
     border: 1px solid var(--hair);
@@ -456,6 +574,7 @@
     justify-content: center;
     gap: 12px;
     overflow: hidden;
+    transition: background-color 320ms var(--ease);
   }
 
   .b-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -520,11 +639,16 @@
       radial-gradient(circle at 30% 30%, rgba(234, 116, 17, 0.22), transparent 45%),
       radial-gradient(circle at 72% 70%, rgba(120, 130, 140, 0.18), transparent 48%);
   }
+  html.light .glass-mini {
+    background:
+      radial-gradient(circle at 30% 30%, rgba(196, 64, 44, 0.16), transparent 45%),
+      radial-gradient(circle at 72% 70%, rgba(120, 130, 140, 0.10), transparent 48%);
+  }
   .glass-mini .card {
     width: 86%;
     border-radius: 12px;
     border: 1px solid var(--hair);
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--glass2);
     -webkit-backdrop-filter: blur(20px) saturate(170%);
     backdrop-filter: blur(20px) saturate(170%);
     padding: 14px;
@@ -535,12 +659,14 @@
   .glass-mini .cp { font-size: 9px; padding: 4px 9px; border-radius: 5px; border: 1px solid var(--hair); color: var(--ink3); }
   .glass-mini .cp.on { background: var(--ink1); color: var(--field); border-color: transparent; }
 
-  /* ───────── 提示词 ───────── */
+  /* ───────── 提示词（终端风） ───────── */
   .prompt {
     border: 1px solid var(--hair);
     border-radius: 20px;
-    background: var(--v1);
+    background: var(--code-bg);
     overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: background-color 320ms var(--ease);
   }
   .prompt-head {
     display: flex;
@@ -604,6 +730,7 @@
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
+    transition: background-color 320ms var(--ease);
   }
   .dl-left { display: flex; align-items: center; gap: 16px; }
   .dl-left svg.mark { width: 34px; height: 34px; flex: none; }
@@ -662,6 +789,8 @@
     .dl-bar { padding: 20px; }
     .dl-right { margin-left: 0; width: 100%; }
     .prompt pre { padding: 20px; font-size: 12px; }
+    .code-stage pre { padding: 20px; font-size: 12px; }
+    .comp-stage { padding: 20px; }
   }
 
   @media (max-width: 520px) {
@@ -678,9 +807,7 @@
 <nav class="nav">
   <div class="brand">
     <svg viewBox="0 0 200 200" aria-hidden="true">
-      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="11"/>
-      <path d="M100,12 A44,44 0 0 1 100,100 A44,44 0 0 0 100,188" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="100" cy="56" r="15" fill="currentColor"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M100,100 A44,44 0 0 0 100,12 A88,88 0 0 1 100,188 A44,44 0 0 1 100,100 Z M114.6,144 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z M114.6,56 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z"/>
     </svg>
     太极数字极简主义
   </div>
@@ -690,6 +817,10 @@
     <a class="link" href="#type">字</a>
     <a class="link" href="#parts">件</a>
     <a class="link" href="#use">用它</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换明暗模式" title="切换明暗（阴阳）">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
     <a class="gh" href="https://github.com/qinjiangban/taiji-digital-minimalism" target="_blank" rel="noopener" aria-label="GitHub 源码">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
@@ -859,47 +990,93 @@
       <span class="note">乾 坤 震 巽 坎 离 艮 兑</span>
     </div>
 
-    <div class="tiles rv">
-      <div class="tile">
-        <div class="b-row"><span class="b b-1">主行动</span><span class="b b-2">次级</span></div>
-        <div class="b-row"><span class="b b-3">幽灵</span><span class="b b-4">离火</span></div>
+    <div class="rv">
+      <div class="tabs-bar" role="tablist" aria-label="切换预览或代码">
+        <button class="on" data-tab="preview" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          预览
+        </button>
+        <button data-tab="code" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          代码
+        </button>
       </div>
 
-      <div class="tile">
-        <div class="inp focus">acme.eth</div>
-        <div class="err"><i></i>该域名已被占用</div>
-      </div>
+      <div class="comp-stage" id="previewStage">
+        <div class="tiles">
+          <div class="tile">
+            <div class="b-row"><span class="b b-1">主行动</span><span class="b b-2">次级</span></div>
+            <div class="b-row"><span class="b b-3">幽灵</span><span class="b b-4">离火</span></div>
+          </div>
 
-      <div class="tile">
-        <div class="tabs"><span class="on">全部</span><span>进行中</span><span>归档</span></div>
-        <div class="mini-rows"><i></i><i></i><i></i></div>
-      </div>
+          <div class="tile">
+            <div class="inp focus">acme.eth</div>
+            <div class="err"><i></i>该域名已被占用</div>
+          </div>
 
-      <div class="tile">
-        <div class="badges">
-          <span class="badge"><i></i>进行中</span>
-          <span class="badge"><i class="q"></i>已归档</span>
-          <span class="badge">stable</span>
-        </div>
-        <div class="badges">
-          <span class="badge">本地优先</span>
-          <span class="badge">离线可用</span>
-        </div>
-      </div>
+          <div class="tile">
+            <div class="tabs"><span class="on">全部</span><span>进行中</span><span>归档</span></div>
+            <div class="mini-rows"><i></i><i></i><i></i></div>
+          </div>
 
-      <div class="tile">
-        <div class="metric"><b>0.6</b><span>% EMBER</span></div>
-        <div class="mini-rows"><i style="width:76%"></i><i style="width:100%"></i></div>
-      </div>
+          <div class="tile">
+            <div class="badges">
+              <span class="badge"><i></i>进行中</span>
+              <span class="badge"><i class="q"></i>已归档</span>
+              <span class="badge">stable</span>
+            </div>
+            <div class="badges">
+              <span class="badge">本地优先</span>
+              <span class="badge">离线可用</span>
+            </div>
+          </div>
 
-      <div class="tile glass-tile">
-        <div class="glass-mini">
-          <div class="card">
-            <b>兑 · 泽</b>
-            <span>BLUR 20 / 170%</span>
-            <div class="crow"><span class="cp">取消</span><span class="cp on">确认</span></div>
+          <div class="tile">
+            <div class="metric"><b>0.6</b><span>% EMBER</span></div>
+            <div class="mini-rows"><i style="width:76%"></i><i style="width:100%"></i></div>
+          </div>
+
+          <div class="tile glass-tile">
+            <div class="glass-mini">
+              <div class="card">
+                <b>兑 · 泽</b>
+                <span>BLUR 20 / 170%</span>
+                <div class="crow"><span class="cp">取消</span><span class="cp on">确认</span></div>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="code-stage" id="codeStage">
+        <div class="code-head">
+          <span>assets/glass.tsx · 实际交付源码</span>
+          <button class="copy" data-copy-src>复制</button>
+        </div>
+<pre id="codeText"><span class="cl">/** 太极数字极简主义 · React 组件 · 无外部依赖 */</span>
+
+<span class="kw">export function</span> cx(...parts) { <span class="kw">return</span> parts.filter(Boolean).join(<span class="cl">" "</span>); }
+
+<span class="cl">/* 场 Field —— 页面最外层 */</span>
+<span class="kw">export const</span> Field = React.forwardRef(
+  ({ className, grain = <span class="kw">true</span>, children, ...props }, ref) =&gt; (
+    &lt;div ref={ref} className={cx(<span class="cl">"tj-field"</span>, grain &amp;&amp; <span class="cl">"tj-grain"</span>, className)} {...props}&gt;
+      {children}
+    &lt;/div&gt;
+  )
+);
+
+<span class="cl">/* 器 Vessel —— 容器，level 1–3，毛玻璃三档 */</span>
+<span class="kw">export const</span> Vessel = React.forwardRef(
+  ({ level = 1, glass = <span class="kw">false</span>, glassTier = 2, ...props }, ref) =&gt; (
+    &lt;div ref={ref} data-vessel={level} data-glass={glass ? glassTier : <span class="kw">undefined</span>} {...props} /&gt;
+  )
+);
+
+<span class="cl">/* 离火 EmberDot —— 全站唯一的能量色，只做点与线 */</span>
+<span class="kw">export const</span> EmberDot = ({ pulse = <span class="kw">false</span>, ...props }) =&gt; (
+  &lt;span aria-hidden data-ember data-pulse={pulse} {...props} /&gt;
+);</pre>
       </div>
     </div>
   </div>
@@ -953,9 +1130,7 @@
     <div class="dl-bar rv">
       <div class="dl-left">
         <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="9"/>
-          <path d="M100,12 A44,44 0 0 1 100,100 A44,44 0 0 0 100,188" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
-          <circle cx="100" cy="56" r="15" fill="currentColor"/>
+          <path fill="currentColor" fill-rule="evenodd" d="M100,100 A44,44 0 0 0 100,12 A88,88 0 0 1 100,188 A44,44 0 0 1 100,100 Z M114.6,144 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z M114.6,56 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z"/>
         </svg>
         <div>
           <b>完整规范包</b>
@@ -983,6 +1158,41 @@
 
 <script>
   (function () {
+    /* ── 明暗切换：阴阳两态，取值与 tokens.css 一致 ── */
+    var root = document.documentElement;
+    var toggle = document.getElementById("themeToggle");
+    var stored = null;
+    try { stored = localStorage.getItem("tj-theme"); } catch (e) {}
+    if (stored === "light" || stored === "dark") {
+      root.classList.remove("dark", "light");
+      root.classList.add(stored);
+    }
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        var next = root.classList.contains("light") ? "dark" : "light";
+        root.classList.remove("dark", "light");
+        root.classList.add(next);
+        try { localStorage.setItem("tj-theme", next); } catch (e) {}
+      });
+    }
+
+    /* ── 预览 / 代码 双视图 ── */
+    var tabBtns = document.querySelectorAll(".tabs-bar button");
+    var previewStage = document.getElementById("previewStage");
+    var codeStage = document.getElementById("codeStage");
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var isCode = btn.dataset.tab === "code";
+        tabBtns.forEach(function (b) {
+          b.classList.toggle("on", b === btn);
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+        });
+        previewStage.classList.toggle("hide", isCode);
+        codeStage.classList.toggle("show", isCode);
+      });
+    });
+
+    /* ── 滚动渐显 ── */
     var items = document.querySelectorAll(".rv");
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(
@@ -1000,13 +1210,13 @@
     } else {
       items.forEach(function (el) { el.classList.add("in"); });
     }
-    // 兜底：无论观察器是否触发，2.5s 后全部可见
     setTimeout(function () {
       items.forEach(function (el) { el.classList.add("in"); });
     }, 2500);
 
+    /* ── 复制 ── */
     var pre = document.getElementById("promptText");
-    var triggers = document.querySelectorAll("[data-copy]");
+    var code = document.getElementById("codeText");
 
     function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
@@ -1029,24 +1239,29 @@
       });
     }
 
-    triggers.forEach(function (btn) {
-      var label = btn.textContent;
-      btn.addEventListener("click", function () {
-        copyText(pre.textContent)
-          .then(function () {
-            btn.textContent = "已复制";
-            btn.classList.add("done");
-            setTimeout(function () {
-              btn.textContent = label;
-              btn.classList.remove("done");
-            }, 1800);
-          })
-          .catch(function () {
-            btn.textContent = "复制失败";
-            setTimeout(function () { btn.textContent = label; }, 1800);
-          });
+    function bindCopy(selector, getText) {
+      document.querySelectorAll(selector).forEach(function (btn) {
+        var label = btn.textContent;
+        btn.addEventListener("click", function () {
+          copyText(getText(btn))
+            .then(function () {
+              btn.textContent = "已复制";
+              btn.classList.add("done");
+              setTimeout(function () {
+                btn.textContent = label;
+                btn.classList.remove("done");
+              }, 1800);
+            })
+            .catch(function () {
+              btn.textContent = "复制失败";
+              setTimeout(function () { btn.textContent = label; }, 1800);
+            });
+        });
       });
-    });
+    }
+
+    bindCopy("[data-copy]", function () { return pre.textContent; });
+    bindCopy("[data-copy-src]", function () { return code.textContent; });
   })();
 </script>
 </body>
