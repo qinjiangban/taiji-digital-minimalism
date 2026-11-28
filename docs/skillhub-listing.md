@@ -1,7 +1,7 @@
 # SkillHub 上架资料 · 太极数字极简主义
 
-> 提交入口：https://skillhub.cn/dashboard/publish?from=home
-> 上架包：`dist/taiji-digital-minimalism.zip`（20 文件 / 85 KB，官方包器产出）
+> 提交入口：应用内「技能」页 → 卡片右上「更新版本」
+> 上架包：`dist/taiji-digital-minimalism.zip`（21 文件 / 114 KB，取自 v2.0.2 Release，SHA256 与官方 SUMS 一致）
 > 图标：`docs/icon.png`（512×512 RGBA，暗场底 + 白太极，源文件 `docs/icon.svg`）
 
 ---
@@ -12,7 +12,7 @@
 |---|---|
 | Skill 名称 | 太极数字极简主义 |
 | 英文名 / slug | `taiji-digital-minimalism` |
-| 版本 | `2.0.0` |
+| 版本 | `2.0.2` |
 | 分类 | 设计 / 前端 / 品牌视觉 |
 | 作者 | 覃江扮 |
 | 主页 | https://github.com/qinjiangban/taiji-digital-minimalism |
@@ -92,15 +92,20 @@
 ## 五、上架检查清单
 
 - [x] `SKILL.md` frontmatter 合规（name / description / agent_created）
-- [x] 官方 `quick_validate.py` 通过
-- [x] 官方 `package_skill.py` 打包成功，顶层目录 `taiji-digital-minimalism/`
-- [x] 包内 20 文件，含 README 与 LICENSE
-- [x] 版本 2.0.0，与 GitHub Release 一致
-- [x] 全仓 audit 0 错误（含 showcase 与落地页运行时核验）
-- [x] 图标 512×512，明暗底均可辨，24px 仍可识
+- [x] 官方 `quick_validate.py` 通过（`Skill is valid!`）
+- [x] 发布包由 CI 产出，顶层目录 `taiji-digital-minimalism/`
+- [x] 包内 21 文件，含 README 与 LICENSE，无 `.git` / `__pycache__`
+- [x] 版本 2.0.2，与 GitHub Release 一致
+- [x] 本地 SHA256 与 Release 的 `SHA256SUMS.txt` 一致
+- [x] 三个子命令实测可跑（`tokens` / `contrast` / `audit`）
+- [x] 全仓 audit 0 错误 0 提示（含 showcase 与落地页运行时核验）
+- [x] 图标 512×512 RGBA，明暗底均可辨，16px 仍可识
+- [x] 品牌标位图结构正确：中轴取样 7 段明暗交替
+- [x] 简化标为真月相（`d+r=104 > R=88`，咬入 9.1% D）
 - [x] MIT 许可证
-- [ ] 实名认证（腾讯云人脸核身）
-- [ ] 提交后过三线安全审核（内容合规 / 漏洞扫描 / 模型安全）
+- [x] 已上架 v1.0.2，本次为版本更新
+- [ ] 点「更新版本」提交（由本人操作）
+- [ ] 过三线安全审核（内容合规 / 漏洞扫描 / 模型安全）
 
 ---
 
