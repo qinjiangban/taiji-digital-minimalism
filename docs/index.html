@@ -334,6 +334,76 @@
     letter-spacing: 0.06em;
   }
 
+  /* ───────── 阴阳转型 · 使命陈述 ───────── */
+  /* 左「阳」向外爆发，右「阴」向内收敛。
+     两栏不画分割线，只用 96px 的列间距分组（规范：分组优先用空间）；
+     左栏墨二、右栏墨一，靠亮度差表示「由放到收」。 */
+  .phase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 96px;
+    align-items: start;
+  }
+
+  .phase-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    color: var(--ink3);
+    margin-bottom: 24px;
+  }
+  .phase-col--now .phase-tag { color: var(--ink2); }
+
+  .phase-lead {
+    font-size: 24px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink2);
+    text-wrap: pretty;
+  }
+  .phase-col--now .phase-lead { color: var(--ink1); }
+
+  /* 收束段：品牌层的结论 → 构造层的断言 → 落回设计 */
+  .phase-close {
+    margin-top: 64px;
+    padding-top: 40px;
+    max-width: 640px;
+  }
+  .phase-dao {
+    font-size: 24px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    color: var(--ink2);
+    text-wrap: pretty;
+  }
+  /* 压轴：把「阴阳」从审美抬到构造原理。全屏唯一 32px 的一句 */
+  .phase-core {
+    margin-top: 40px;
+    font-size: 32px;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--ink1);
+    text-wrap: pretty;
+  }
+  .phase-si {
+    margin-top: 40px;
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: 0.005em;
+    color: var(--ink3);
+  }
+  /* 终点：把上面全部收成一条方法。字距放开，读起来像一句纲领 */
+  .phase-axiom {
+    margin-top: 28px;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    color: var(--ink1);
+  }
+
   /* ───────── 产品实拍 ───────── */
   .frame {
     border: 1px solid var(--hair);
@@ -720,6 +790,14 @@
     .t1 { font-size: 44px; }
     .t2 { font-size: 32px; }
     .t3 { font-size: 20px; }
+    /* 阴阳对置在窄屏改为上下排列，靠行间距分组 */
+    .phase { grid-template-columns: 1fr; row-gap: 44px; }
+    .phase-lead { font-size: 20px; }
+    .phase-close { margin-top: 48px; padding-top: 0; }
+    .phase-dao { font-size: 20px; }
+    .phase-core { margin-top: 32px; font-size: 24px; line-height: 1.4; }
+    .phase-axiom { margin-top: 24px; font-size: 17px; letter-spacing: 0.03em; }
+    .phase-si { margin-top: 32px; }
   }
 
   @media (max-width: 520px) {
@@ -807,10 +885,39 @@
   </div>
 </header>
 
-<section id="specimen">
+<section id="why">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="idx">01</span>
+      <h2>为什么是黑白灰</h2>
+      <span class="note">阳 → 阴</span>
+    </div>
+
+    <div class="phase rv">
+      <div class="phase-col">
+        <div class="phase-tag">过去 · 阳</div>
+        <p class="phase-lead">互联网五颜六色，这是典型的「阳」，信息向外爆发。</p>
+      </div>
+
+      <div class="phase-col phase-col--now">
+        <div class="phase-tag">AI 时代 · 阴</div>
+        <p class="phase-lead">它开始越来越深、静、冷、隐藏、克制。</p>
+      </div>
+    </div>
+
+    <div class="phase-close rv">
+      <p class="phase-dao">强的品牌，反而开始留白、沉默、降噪 —— 这也是一种「道」，大道至简。</p>
+      <p class="phase-core">0 和 1 构成了计算机，<br />那么世界，也可以用阴阳来构建。</p>
+      <p class="phase-axiom">用最少元素，构建最大系统。</p>
+      <p class="phase-si">产品品牌设计也有自己的气场和视觉风水。</p>
+    </div>
+  </div>
+</section>
+
+<section id="specimen">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="idx">02</span>
       <h2>它长这样</h2>
       <span class="note">全部由这套规范生成</span>
     </div>
@@ -893,7 +1000,7 @@
 <section id="color">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="idx">02</span>
+      <span class="idx">03</span>
       <h2>黑白灰</h2>
       <span class="note">无彩 · 七阶</span>
     </div>
@@ -914,7 +1021,7 @@
 <section id="type">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="idx">03</span>
+      <span class="idx">04</span>
       <h2>三档字重</h2>
       <span class="note">300 / 400 / 500</span>
     </div>
@@ -939,7 +1046,7 @@
 <section id="parts">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="idx">04</span>
+      <span class="idx">05</span>
       <h2>八件器</h2>
       <span class="note">乾 坤 震 巽 坎 离 艮 兑</span>
     </div>
