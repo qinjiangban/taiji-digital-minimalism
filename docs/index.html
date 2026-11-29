@@ -214,7 +214,7 @@
     50% { opacity: 1; transform: scale(1.1); }
   }
 
-  .hero-inner { position: relative; z-index: 2; padding: 0 24px; }
+  .hero-inner { position: relative; z-index: 2; padding: 0 24px; width: 100%; max-width: 100%; }
 
   .kicker {
     display: inline-flex;
@@ -287,6 +287,60 @@
   }
   .ticks span { display: inline-flex; align-items: center; gap: 8px; }
   .ticks span::before { content: "·"; color: var(--ink3); font-size: 16px; line-height: 0; }
+
+  .install-cmd {
+    margin: 36px auto 0;
+    width: min(640px, 100%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    padding: 6px 6px 6px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--hair);
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+  .install-cmd code {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--ink2);
+    overflow-x: auto;
+    white-space: nowrap;
+    user-select: all;
+    scrollbar-width: none;
+  }
+  .install-cmd code::-webkit-scrollbar { display: none; }
+  .install-cmd code span { white-space: nowrap; }
+  .install-cmd .copy {
+    flex: none;
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--ink1);
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease), color 120ms var(--ease);
+  }
+  .install-cmd .copy:hover { background: var(--glass2); }
+  .install-cmd .copy.done { background: var(--ink1); color: var(--field); border-color: transparent; }
+  .install-note {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink3);
+  }
+  .install-note a { color: var(--ink2); }
+  .install-note a:hover { color: var(--ink1); }
+  .install-note + .cta { margin-top: 28px; }
 
   /* ───────── section ───────── */
   section { position: relative; z-index: 1; padding: 110px 0; scroll-margin-top: 88px; }
@@ -695,6 +749,26 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
+  .prompt.line pre { line-height: 1.7; padding: 18px 22px 20px; }
+  .prompt.follow { margin-top: 56px; }
+  .prompt.tight { margin-top: 14px; }
+
+  .cli-note {
+    margin-top: 16px;
+    max-width: 72ch;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink3);
+  }
+  .cli-note + .cli-note { margin-top: 10px; }
+  .cli-note code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink2);
+  }
+  .cli-note a { color: var(--ink2); }
+  .cli-note a:hover { color: var(--ink1); }
+  #agents { scroll-margin-top: 96px; }
 
   /* ───────── 安装 ───────── */
   .install { padding-bottom: 120px; }
@@ -778,6 +852,7 @@
     .dl-bar { padding: 20px; }
     .dl-right { margin-left: 0; width: 100%; }
     .prompt pre { padding: 20px; font-size: 12px; }
+    .cli-note { max-width: none; }
     .code-stage pre { padding: 20px; font-size: 12px; }
     .comp-stage { padding: 20px; }
   }
@@ -785,6 +860,20 @@
   @media (max-width: 520px) {
     h1 { letter-spacing: -0.05em; }
     .sub { padding: 0 12px; }
+    .install-cmd {
+      max-width: calc(100vw - 48px);
+      flex-wrap: wrap;
+      padding: 10px 10px 10px 14px;
+      gap: 8px;
+    }
+    .install-cmd code {
+      flex: 1 0 100%;
+      white-space: normal;
+      overflow-x: visible;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .install-cmd .copy { margin-left: auto; }
     .ticks { flex-direction: column; gap: 8px; align-items: center; }
     .ramp { grid-template-columns: repeat(2, 1fr); }
   }
@@ -829,6 +918,11 @@
     <div class="kicker">TAIJI DIGITAL MINIMALISM</div>
     <h1>太极数字极简主义<span>的设计哲学理念</span></h1>
     <p class="sub">用最少的元素，承载最大的系统感</p>
+    <div class="install-cmd">
+      <code>npx skills add <span>qinjiangban/taiji-digital-minimalism</span></code>
+      <button class="copy" data-copy-text="npx skills add qinjiangban/taiji-digital-minimalism">复制</button>
+    </div>
+    <p class="install-note">这条命令需要 Node.js 22.20+ · <a href="#agents">支持的助手</a></p>
     <div class="cta">
       <button class="btn btn-primary" data-copy>复制提示词</button>
       <a class="btn btn-ghost" href="https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip">下载 zip</a>
@@ -1075,10 +1169,31 @@
     <div class="sec-head rv">
       <span class="idx">05</span>
       <h2>一句话装上</h2>
-      <span class="note">复制后发给能读写文件的助手</span>
+      <span class="note">命令，或发给助手</span>
     </div>
 
-    <div class="prompt rv">
+    <div class="prompt line rv">
+      <div class="prompt-head">
+        <span>命令安装 · Node.js 22.20+</span>
+        <button class="copy" data-copy-text="npx skills add qinjiangban/taiji-digital-minimalism">复制</button>
+      </div>
+      <pre>npx skills add qinjiangban/taiji-digital-minimalism</pre>
+    </div>
+
+    <p class="cli-note rv">不写 <code>-a</code> 时，会自动识别本机已安装的助手。<code>-g</code> 装到用户全局，<code>-a</code> 选择助手。要一次指定多个：</p>
+
+    <div class="prompt line tight rv">
+      <div class="prompt-head">
+        <span>可选 · 全局 / 多助手</span>
+        <button class="copy" data-copy-text="npx skills add qinjiangban/taiji-digital-minimalism -g -a cursor -a codex -a openclaw -a codebuddy">复制</button>
+      </div>
+      <pre>npx skills add qinjiangban/taiji-digital-minimalism -g -a cursor -a codex -a openclaw -a codebuddy</pre>
+    </div>
+
+    <p class="cli-note rv" id="agents">名称以 <a href="https://github.com/vercel-labs/skills/blob/main/docs/agents.md" target="_blank" rel="noopener">官方列表</a>为准（截至 2026-11-29）。和这里相关的有：Cursor <code>cursor</code>、Codex <code>codex</code>、OpenClaw / 龙虾 <code>openclaw</code>、CodeBuddy 腾讯云代码助手 <code>codebuddy</code>（全局 <code>~/.codebuddy/skills/</code>，项目 <code>.codebuddy/skills/</code>，<a href="https://www.codebuddy.cn/docs/cli/skills" target="_blank" rel="noopener">文档</a>）、Trae <code>trae</code>、Trae 国内版 <code>trae-cn</code>、Qoder <code>qoder</code>、Qoder 国内版 <code>qoder-cn</code>、通义灵码 <code>lingma</code>、Qwen Code <code>qwen-code</code>、Kimi Code CLI <code>kimi-code-cli</code>、MiniMax Code <code>minimax-code</code>、iFlow CLI <code>iflow-cli</code>、华为云 CodeArts Agent <code>codearts-agent</code>。</p>
+    <p class="cli-note rv">WorkBuddy（腾讯桌面 AI 助手）和 CodeBuddy 不是同一个产品，不在官方列表里，不要使用 <code>-a workbuddy</code>。把含 <code>SKILL.md</code>、<code>references/</code>、<code>scripts/</code>、<code>assets/</code> 的整个技能目录复制到 <code>%USERPROFILE%\.workbuddy\skills\</code>（Windows）或 <code>~/.workbuddy/skills/</code>（macOS）；或在新对话里让它从<a href="https://github.com/qinjiangban/taiji-digital-minimalism" target="_blank" rel="noopener">这个仓库</a>安装。千问办公、豆包电脑版也不在该列表里，需要在应用内手动安装。</p>
+
+    <div class="prompt follow rv">
       <div class="prompt-head">
         <span>安装提示词 · 可直接复制</span>
         <button class="copy" data-copy>复制</button>
@@ -1101,7 +1216,7 @@
       <div class="step">
         <div class="n">01</div>
         <h3>复制</h3>
-        <p>点上面的按钮，整段进剪贴板。</p>
+        <p>点提示词右上角的复制，整段进剪贴板。</p>
       </div>
       <div class="step">
         <div class="n">02</div>
@@ -1250,6 +1365,7 @@
 
     bindCopy("[data-copy]", function () { return pre.textContent; });
     bindCopy("[data-copy-src]", function () { return code.textContent; });
+    bindCopy("[data-copy-text]", function (btn) { return btn.getAttribute("data-copy-text"); });
   })();
 </script>
 </body>
