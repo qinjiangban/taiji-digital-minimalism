@@ -117,7 +117,7 @@
 
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand svg { width: 20px; height: 20px; display: block; color: var(--tj-ink-1); }
-  .brand span { font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+  .brand span { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; }
 
   .nav-links { display: flex; gap: 28px; }
   .nav-links a {
@@ -188,7 +188,7 @@
 
   h1 {
     margin-top: 28px;
-    font-size: clamp(40px, 5.4vw, 64px);
+    font-size: 32px;
     line-height: 1.05;
     letter-spacing: -0.03em;
     font-weight: 300;
@@ -304,7 +304,7 @@
     left: 50%;
     transform: translateX(-50%);
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     color: var(--tj-ink-3);
     white-space: nowrap;
@@ -372,7 +372,7 @@
   .layer .demo span:nth-child(3) { width: 58%; }
   .layer .idx {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--tj-ink-3);
     letter-spacing: 0.06em;
   }
@@ -411,7 +411,7 @@
   .sw .name { font-size: 12px; color: var(--tj-ink-2); }
   .sw .hex {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--tj-ink-3);
     letter-spacing: 0.04em;
   }
@@ -440,7 +440,7 @@
   .preset .pt small {
     display: block;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 10px;
+    font-size: 12px;
     color: var(--tj-ink-3);
     margin-top: 2px;
     letter-spacing: 0.04em;
@@ -459,7 +459,7 @@
   }
   .spec-row .k {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--tj-ink-3);
     letter-spacing: 0.04em;
   }
@@ -475,7 +475,7 @@
     padding: 28px;
   }
   .card .ct {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--tj-ink-3);
@@ -556,7 +556,7 @@
   }
   .tab {
     padding: 0 0 12px;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--tj-ink-3);
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
@@ -606,6 +606,7 @@
     inset: 0;
     display: grid;
     place-items: center;
+    overflow: hidden;   /* 装饰圆环写死 620px，窄屏必须裁掉 */
   }
   .glass-rings i {
     position: absolute;
@@ -640,7 +641,7 @@
     display: flex;
     justify-content: space-between;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--tj-ink-3);
   }
 
@@ -663,7 +664,7 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  .stat .n small { font-size: 18px; color: var(--tj-ink-3); margin-left: 2px; }
+  .stat .n small { font-size: 20px; color: var(--tj-ink-3); margin-left: 2px; }
   .stat .l {
     margin-top: 12px;
     font-size: 12px;
