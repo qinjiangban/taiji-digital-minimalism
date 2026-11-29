@@ -6,16 +6,14 @@ _*.png
 .DS_Store
 Thumbs.db
 
-# 发布产物：由 Release 管理，不入库
+# 发布产物：由 scripts/pack.py 产出，由 Release 托管，不入库
 *.zip
+dist/
 build/
 
 # Python
 __pycache__/
 *.pyc
-
-# 本地打包输出
-dist/
 
 # 验收用的临时脚本、截图与浏览器配置，不入库
 .qa/

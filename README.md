@@ -151,13 +151,40 @@ taiji-digital-minimalism/
 │   ├── logo-compact.png      简化标位图
 │   └── showcase.html         全系统演示页
 ├── scripts/
-│   └── taiji.py              tokens / contrast / audit
-├── docs/                     在线预览页（GitHub Pages 源）
+│   ├── taiji.py              tokens / contrast / audit
+│   └── pack.py               唯一的打包入口（CI 与本机同一支，不进包）
+├── docs/                     在线预览页（GitHub Pages 源，不进包）
 ├── README.md
 └── LICENSE
 ```
 
 分工只有两条：**`SKILL.md` + `references/` + `scripts/` + `assets/` 是技能本体**，`docs/` 是给人看的落地页，不参与发版。
+
+## 发版包只有一个来源：云端
+
+**要装、要上架、要发给别人，一律从这条链接取，不要用本地打的包：**
+
+https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip
+
+`latest` 永远指向最新 Release，不用记版本号。下载后解压得到一层 `taiji-digital-minimalism/`，整个目录放进平台技能目录即可。旁边有 `SHA256SUMS.txt`，校验一下能确认拿到的是原包：
+
+```bash
+shasum -a 256 taiji-digital-minimalism.zip   # macOS / Linux
+certutil -hashfile taiji-digital-minimalism.zip SHA256   # Windows
+```
+
+### 本地打包：只用来复现与验收
+
+`dist/` 下的包**不是发布物**，是本地复现 CI 的产物，用来确认「推上去之后云端会打出什么样的包」。规则只有一处，写在 [`scripts/pack.py`](./scripts/pack.py) 里，CI 与本机跑的是同一支命令：
+
+```bash
+python scripts/pack.py                                              # → dist/taiji-digital-minimalism.zip + dist/SHA256SUMS.txt
+python scripts/pack.py --check dist/taiji-digital-minimalism.zip     # 验收：清单 / 顶层目录 / 包内版本 / 哈希
+```
+
+同一份源码反复打包，字节与 SHA256 完全一致 —— 文本一律折成 LF（Windows 工作区是 CRLF，不折就会和云端差出一串 `\r`），时间戳、权限、压缩级别都写死。所以本地包的哈希可以和云端 `SHA256SUMS.txt` 直接对，对得上就说明云端的包正是当前源码打的。
+
+`docs/` 不进包；`scripts/pack.py` 自己也不进包 —— 它是构建工具，不是技能内容。
 
 ## 三个命令
 

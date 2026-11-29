@@ -4,6 +4,7 @@ name: Release
 # 技能包本身（SKILL.md / references / scripts / assets）有改动才发版：
 #   决定版本号 → 改 SKILL.md → 打标签 → 打包 → 建 Release。
 # 只改 docs/（落地页）或 README 不触发发版。
+# 打包规则只有一处：scripts/pack.py，CI 与本机跑同一支命令。
 # 版本号规则：
 #   · 你把 SKILL.md 的 version 改高了  → 直接用你写的版本
 #   · 你没改                          → 在最近标签基础上自增 patch（也可手动触发选 minor / major）
@@ -103,20 +104,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # 技能包正文在仓库根，压缩时补回顶层目录：解压得到 taiji-digital-minimalism/，
-          # 可直接整目录放进平台技能目录。
-          STAGE="build/taiji-digital-minimalism"
-          rm -rf build
-          mkdir -p "$STAGE"
-          cp SKILL.md README.md LICENSE "$STAGE"/
-          cp -R references scripts assets "$STAGE"/
-          find "$STAGE" -name '__pycache__' -type d -prune -exec rm -rf {} +
-          find "$STAGE" \( -name '*.pyc' -o -name '.DS_Store' \) -delete
-          ( cd build && zip -qr ../taiji-digital-minimalism.zip taiji-digital-minimalism )
-          sha256sum taiji-digital-minimalism.zip | tee SHA256SUMS.txt
-          unzip -l taiji-digital-minimalism.zip | head -8
-          unzip -p taiji-digital-minimalism.zip taiji-digital-minimalism/SKILL.md \
-            | grep -m1 '^version:'
+          # 打包规则只有一处：scripts/pack.py。CI 与本机跑的是同一支，
+          # 不存在「线上怎么打 / 本地怎么打」两套命令。
+          python3 scripts/pack.py
+          python3 scripts/pack.py --check dist/taiji-digital-minimalism.zip
+          unzip -l dist/taiji-digital-minimalism.zip | head -8
 
       - name: 创建 Release
         env:
@@ -124,12 +116,13 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${{ steps.v.outputs.tag }}"
+          ZIP=dist/taiji-digital-minimalism.zip
+          SUMS=dist/SHA256SUMS.txt
           if gh release view "$TAG" > /dev/null 2>&1; then
             echo "Release $TAG 已存在，仅更新资产"
-            gh release upload "$TAG" taiji-digital-minimalism.zip SHA256SUMS.txt --clobber
+            gh release upload "$TAG" "$ZIP" "$SUMS" --clobber
           else
-            gh release create "$TAG" \
-              taiji-digital-minimalism.zip SHA256SUMS.txt \
+            gh release create "$TAG" "$ZIP" "$SUMS" \
               --title "太极数字极简主义的设计哲学理念 $TAG" \
               --generate-notes \
               --verify-tag
