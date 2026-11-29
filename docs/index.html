@@ -702,259 +702,8 @@
   .glass-mini .cp { font-size: 9px; padding: 4px 9px; border-radius: 5px; border: 1px solid var(--hair); color: var(--ink3); }
   .glass-mini .cp.on { background: var(--ink1); color: var(--field); border-color: transparent; }
 
-  /* ───────── 提示词（终端风） ───────── */
-  .prompt {
-    border: 1px solid var(--hair);
-    border-radius: 20px;
-    background: var(--code-bg);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: background-color 320ms var(--ease);
-  }
-  .prompt-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--hair);
-  }
-  .prompt-head span {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--ink3);
-  }
-  .prompt-head .copy {
-    margin-left: auto;
-    height: 30px;
-    padding: 0 13px;
-    border-radius: 999px;
-    border: 1px solid var(--hair);
-    background: transparent;
-    color: var(--ink1);
-    font-size: 11px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background-color 120ms var(--ease), color 120ms var(--ease);
-  }
-  .prompt-head .copy:hover { background: var(--glass); }
-  .prompt-head .copy.done { background: var(--ink1); color: var(--field); border-color: transparent; }
 
-  .prompt pre {
-    padding: 24px 26px 28px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 2;
-    color: var(--ink2);
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  .prompt.line pre { line-height: 1.7; padding: 18px 22px 20px; }
-  .prompt.follow { margin-top: 56px; }
-  .prompt.tight { margin-top: 14px; }
 
-  .cli-note {
-    margin-top: 16px;
-    max-width: 72ch;
-    font-size: 13px;
-    line-height: 1.75;
-    color: var(--ink3);
-  }
-  .cli-note + .cli-note { margin-top: 10px; }
-  .cli-note code {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink2);
-  }
-  .cli-note a { color: var(--ink2); }
-  .cli-note a:hover { color: var(--ink1); }
-
-  /* ───────── 分岔：两列折叠 ───────── */
-  .fork {
-    margin-top: 28px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    align-items: start;
-  }
-  .panel {
-    border: 1px solid var(--hair);
-    border-radius: 16px;
-    background: var(--v1);
-    overflow: hidden;
-    transition: background-color 320ms var(--ease), border-color 200ms var(--ease);
-  }
-  .panel[open] { border-color: var(--hair-strong); }
-  .panel > summary {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    padding: 17px 20px;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-  }
-  .panel > summary::-webkit-details-marker { display: none; }
-  .panel > summary::after {
-    content: "+";
-    margin-left: auto;
-    font-family: var(--mono);
-    font-size: 14px;
-    color: var(--ink3);
-    transition: transform 200ms var(--ease);
-  }
-  .panel[open] > summary::after { content: "−"; }
-  .panel .pt { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
-  .panel .ps {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--ink3);
-    letter-spacing: 0.06em;
-  }
-  .pbody {
-    padding: 0 20px 20px;
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--ink2);
-  }
-  .pbody code {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink1);
-  }
-  .pbody a { color: var(--ink2); text-decoration: underline; text-underline-offset: 2px; }
-  .pbody a:hover { color: var(--ink1); }
-  .pfoot {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--hair);
-    font-size: 12px;
-    color: var(--ink3);
-  }
-  table.agt { width: 100%; border-collapse: collapse; }
-  table.agt th, table.agt td {
-    padding: 7px 0;
-    text-align: left;
-    border-bottom: 1px solid var(--hair);
-    font-size: 12.5px;
-  }
-  table.agt th {
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 400;
-    color: var(--ink3);
-    letter-spacing: 0.1em;
-  }
-  table.agt td:last-child { text-align: right; }
-  table.agt tr:last-child td { border-bottom: 0; }
-
-  /* 助手清单：三列紧凑网格 */
-  .agt2 {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px 22px;
-  }
-  .agt2 li {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 6px 0;
-    border-bottom: 1px solid var(--hair);
-    font-size: 12px;
-  }
-  .agt2 .an { color: var(--ink2); }
-  .agt2 code {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink1);
-    flex: none;
-  }
-  .pcode {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 8px 0;
-    padding: 9px 12px;
-    border-radius: 8px;
-    background: var(--code-bg);
-    border: 1px solid var(--hair);
-  }
-  .pcode code { flex: 1; word-break: break-all; }
-  .pcode span {
-    font-family: var(--mono);
-    font-size: 9px;
-    color: var(--ink3);
-    letter-spacing: 0.1em;
-    flex: none;
-  }
-  .pcode-btn { display: flex; justify-content: flex-end; margin-bottom: 10px; }
-  /* 通用复制按钮：独立于父级作用域，放进任何容器都不丢样式 */
-  .pbody .copy {
-    height: 30px;
-    padding: 0 13px;
-    border-radius: 999px;
-    border: 1px solid var(--hair-strong);
-    background: transparent;
-    color: var(--ink1);
-    font-size: 11px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background-color 120ms var(--ease), color 120ms var(--ease);
-  }
-  .pbody .copy:hover { background: var(--glass2); }
-  .pbody .copy.done { background: var(--ink1); color: var(--field); border-color: transparent; }
-  .fold .pbody pre {
-    margin: 0;
-    padding: 18px 20px;
-    border-radius: 10px;
-    border: 1px solid var(--hair);
-    background: var(--code-bg);
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.85;
-    color: var(--ink2);
-    white-space: pre-wrap;
-    word-break: break-word;
-  }
-  .fold { margin-top: 14px; }
-
-  /* ───────── 安装 ───────── */
-  .install { padding-bottom: 120px; }
-  .steps { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .step { border-top: 1px solid var(--hair); padding-top: 22px; }
-  .step .n {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--ink2);
-    letter-spacing: 0.1em;
-  }
-  .step h3 { margin-top: 14px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; }
-  .step p { margin-top: 8px; font-size: 13px; color: var(--ink3); }
-
-  .dl-bar {
-    margin-top: 56px;
-    border: 1px solid var(--hair);
-    border-radius: 20px;
-    background: var(--v1);
-    padding: 26px 30px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    transition: background-color 320ms var(--ease);
-  }
-  .dl-left { display: flex; align-items: center; gap: 16px; }
-  .dl-left svg.mark { width: 34px; height: 34px; flex: none; }
-  .dl-left b { display: block; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; }
-  .dl-left span, .dl-left a.ver { display: block; margin-top: 3px; font-family: var(--mono); font-size: 10px; color: var(--ink3); letter-spacing: 0.06em; transition: color 120ms var(--ease); }
-  .dl-left a.ver:hover { color: var(--ink1); }
-  .dl-right { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .dl-right .gh { width: 46px; height: 46px; border-radius: 8px; }
-  .dl-right .gh svg { width: 18px; height: 18px; }
 
   footer {
     position: relative;
@@ -995,17 +744,9 @@
     .tiles { grid-template-columns: 1fr; }
     .tile { min-height: 160px; }
     .glass-mini { min-height: 158px; }
-    .steps { grid-template-columns: 1fr; gap: 0; }
-    .step { padding: 20px 0; border-bottom: 1px solid var(--hair); }
-    .step:last-child { border-bottom: 0; }
     .type-row { gap: 14px; }
     .type-row em { width: 72px; }
     .ticks { gap: 16px; font-size: 10px; }
-    .dl-bar { padding: 20px; }
-    .dl-right { margin-left: 0; width: 100%; }
-    .prompt pre { padding: 20px; font-size: 12px; }
-    .cli-note { max-width: none; }
-    .fork { grid-template-columns: 1fr; gap: 12px; }
     .code-stage pre { padding: 20px; font-size: 12px; }
     .comp-stage { padding: 20px; }
   }
@@ -1029,12 +770,6 @@
     .install-cmd .copy { margin-left: auto; }
     .ticks { flex-direction: column; gap: 8px; align-items: center; }
     .ramp { grid-template-columns: repeat(2, 1fr); }
-    .panel > summary { flex-wrap: wrap; row-gap: 4px; padding: 15px 16px; }
-    .panel .ps { flex: 1 0 100%; order: 3; }
-    .pbody { padding: 0 16px 16px; }
-    .fold .pbody pre { font-size: 11.5px; padding: 15px 16px; }
-    .pcode { flex-wrap: wrap; }
-    table.agt th, table.agt td { font-size: 12px; }
   }
 </style>
 </head>
@@ -1053,7 +788,6 @@
     <a class="link" href="#color">色</a>
     <a class="link" href="#type">字</a>
     <a class="link" href="#parts">件</a>
-    <a class="link" href="#use">用它</a>
     <button class="theme-toggle" id="themeToggle" aria-label="切换明暗模式" title="切换明暗（阴阳）">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -1061,7 +795,7 @@
     <a class="gh" href="https://github.com/qinjiangban/taiji-digital-minimalism" target="_blank" rel="noopener" aria-label="GitHub 源码">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
-    <button class="pill" data-copy>复制提示词</button>
+    <button class="pill" data-copy="promptText">复制提示词</button>
   </div>
 </nav>
 
@@ -1081,7 +815,7 @@
       <code>npx skills add <span>qinjiangban/taiji-digital-minimalism</span></code>
       <button class="copy" data-copy-text="npx skills add qinjiangban/taiji-digital-minimalism">复制</button>
     </div>
-    <p class="install-note">这条命令需要 Node.js 22.20+ · <a href="#agents">支持的助手</a></p>
+    <p class="install-note">这条命令需要 Node.js 22.20+</p>
     <div class="cta">
       <button class="btn btn-primary" data-copy="promptText">复制提示词</button>
       <a class="btn btn-ghost" href="https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip">下载 zip</a>
@@ -1323,85 +1057,13 @@
   </div>
 </section>
 
-<section id="use">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="idx">05</span>
-      <h2>一句话装上</h2>
-      <span class="note">命令，或发给助手</span>
-    </div>
 
-    <div class="prompt line rv">
-      <div class="prompt-head">
-        <span>命令行安装 · Node.js 22.20+</span>
-        <button class="copy" data-copy-text="npx skills add qinjiangban/taiji-digital-minimalism">复制</button>
-      </div>
-      <pre>npx skills add qinjiangban/taiji-digital-minimalism</pre>
-    </div>
 
-    <p class="cli-note rv">不写 <code>-a</code> 自动识别本机助手。<code>-g</code> 装到用户全局，<code>-a</code> 指定助手，可重复写多个：</p>
 
-    <div class="prompt line tight rv">
-      <div class="prompt-head">
-        <span>可选 · 全局 + 多助手</span>
-        <button class="copy" data-copy-text="npx skills add qinjiangban/taiji-digital-minimalism -g -a cursor -a codex -a openclaw -a codebuddy">复制</button>
-      </div>
-      <pre>npx skills add qinjiangban/taiji-digital-minimalism -g -a cursor -a codex -a openclaw -a codebuddy</pre>
-    </div>
-
-    <div class="fork">
-      <details class="panel rv" id="agents">
-        <summary>
-          <span class="pt">支持的助手</span>
-          <span class="ps">14 个 <code>-a</code> 取值</span>
-        </summary>
-        <div class="pbody">
-          <ul class="agt2">
-            <li><span class="an">Cursor</span><code>cursor</code></li>
-            <li><span class="an">Codex</span><code>codex</code></li>
-            <li><span class="an">OpenClaw / 龙虾</span><code>openclaw</code></li>
-            <li><span class="an">CodeBuddy 腾讯云代码助手</span><code>codebuddy</code></li>
-            <li><span class="an">Trae</span><code>trae</code></li>
-            <li><span class="an">Trae 国内版</span><code>trae-cn</code></li>
-            <li><span class="an">Qoder</span><code>qoder</code></li>
-            <li><span class="an">Qoder 国内版</span><code>qoder-cn</code></li>
-            <li><span class="an">通义灵码</span><code>lingma</code></li>
-            <li><span class="an">Qwen Code</span><code>qwen-code</code></li>
-            <li><span class="an">Kimi Code CLI</span><code>kimi-code-cli</code></li>
-            <li><span class="an">MiniMax Code</span><code>minimax-code</code></li>
-            <li><span class="an">iFlow CLI</span><code>iflow-cli</code></li>
-            <li><span class="an">华为云 CodeArts Agent</span><code>codearts-agent</code></li>
-          </ul>
-          <p class="pfoot">取值以 <a href="https://github.com/vercel-labs/skills/blob/main/docs/agents.md" target="_blank" rel="noopener">官方列表</a>为准（截至 2026-11-29）。<code>codebuddy</code> 装在 <code>~/.codebuddy/skills/</code> 或项目 <code>.codebuddy/skills/</code>，<a href="https://www.codebuddy.cn/docs/cli/skills" target="_blank" rel="noopener">文档</a>。</p>
-          <p class="pfoot">助手不在这 14 个里也不用担心 —— 装不进去不算失败，把整个技能目录复制过去一样生效。</p>
-        </div>
-      </details>
-
-      <details class="panel rv" id="manual">
-        <summary>
-          <span class="pt">命令跑不了</span>
-          <span class="ps">WorkBuddy · 千问办公 · 豆包</span>
-        </summary>
-        <div class="pbody">
-          <p><b>WorkBuddy</b> 与 CodeBuddy 不是同一个产品，不在官方列表里，不要写 <code>-a workbuddy</code>。把整个技能目录复制到：</p>
-          <div class="pcode"><code>%USERPROFILE%\.workbuddy\skills\</code><span>Windows</span></div>
-          <div class="pcode"><code>~/.workbuddy/skills/</code><span>macOS</span></div>
-          <p class="pfoot">千问办公、豆包电脑版在应用内手动安装，不要猜路径。下载 zip 解压后就是上面这个目录。</p>
-          <p class="pfoot">目录里必须有 <code>SKILL.md</code>，否则助手不会认。放好后开新对话说一句「按太极规范做」，能答上来就是装好了。</p>
-        </div>
-      </details>
-    </div>
-
-    <details class="panel fold rv" id="promptBox">
-      <summary>
-        <span class="pt">发给助手的一句话</span>
-        <span class="ps">不想自己动手时用</span>
-      </summary>
-      <div class="pbody">
-        <div class="pcode-btn">
-          <button class="copy" data-copy="promptText">复制提示词</button>
-        </div>
-        <pre id="promptText">帮我安装一个设计规范技能。
+<!-- 安装提示词的复制源：页首与导航的「复制提示词」按钮读这里。
+     不渲染，只在 DOM 中提供文本；改提示词只改这一处。 -->
+<div hidden aria-hidden="true">
+  <pre id="promptText">帮我安装一个设计规范技能。
 
 先跑这条命令（需要 Node.js 22.20+）：
 npx skills add qinjiangban/taiji-digital-minimalism
@@ -1414,28 +1076,7 @@ npx skills add qinjiangban/taiji-digital-minimalism
 
 装好后读一遍 SKILL.md，用三句话复述核心规则，确认已生效。
 之后做界面、品牌、视频排版时默认按它执行。</pre>
-      </div>
-    </details>
-
-    <div class="dl-bar rv">
-      <div class="dl-left">
-        <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
-          <path fill="currentColor" fill-rule="evenodd" d="M100,100 A44,44 0 0 0 100,12 A88,88 0 0 1 100,188 A44,44 0 0 1 100,100 Z M114.6,144 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z M114.6,56 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z"/>
-        </svg>
-        <div>
-          <b>完整规范包</b>
-          <a class="ver" href="https://github.com/qinjiangban/taiji-digital-minimalism/releases">UI · 品牌 · Figma · 代码 · 视频 · 版本历史</a>
-        </div>
-      </div>
-      <div class="dl-right">
-        <a class="gh" href="https://github.com/qinjiangban/taiji-digital-minimalism" target="_blank" rel="noopener" aria-label="GitHub 源码">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-        <a class="btn btn-primary" href="https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip">下载 zip</a>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
 
 <footer>
   <div class="wrap foot">
@@ -1505,7 +1146,6 @@ npx skills add qinjiangban/taiji-digital-minimalism
     }, 2500);
 
     /* ── 复制 ── */
-    var pre = document.getElementById("promptText");
     var code = document.getElementById("codeText");
 
     function copyText(text) {
@@ -1554,27 +1194,9 @@ npx skills add qinjiangban/taiji-digital-minimalism
       var target = document.getElementById(btn.getAttribute("data-copy"));
       return target ? target.textContent : "";
     });
-    bindCopy("[data-copy-src]", function () { return code.textContent; });
+    bindCopy("[data-copy-src]", function () { return code ? code.textContent : ""; });
     bindCopy("[data-copy-text]", function (btn) { return btn.getAttribute("data-copy-text"); });
 
-    /* ── 锚点指向折叠面板时，先展开再跳 ── */
-    function openHashPanel() {
-      var id = location.hash.slice(1);
-      if (!id) return;
-      var el = document.getElementById(id);
-      if (el && el.tagName === "DETAILS" && !el.open) {
-        el.open = true;
-        el.scrollIntoView({ block: "start", behavior: "smooth" });
-      }
-    }
-    window.addEventListener("hashchange", openHashPanel);
-    openHashPanel();
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener("click", function () {
-        var el = document.getElementById(a.getAttribute("href").slice(1));
-        if (el && el.tagName === "DETAILS") el.open = true;
-      });
-    });
   })();
 </script>
 </body>
