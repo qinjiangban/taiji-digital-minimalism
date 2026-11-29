@@ -1200,14 +1200,17 @@
       </div>
       <pre id="promptText">帮我安装一个设计规范技能。
 
-仓库：https://github.com/qinjiangban/taiji-digital-minimalism
-安装包：https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip
+标准安装命令（需要 Node.js 22.20+）：
+
+npx skills add qinjiangban/taiji-digital-minimalism
 
 请依次执行：
-1. 下载上面的 zip
-2. 解压，确认包含 SKILL.md、references/、assets/
-3. 放进你的技能目录；不确定位置就先问我
-4. 读一遍 SKILL.md，用三句话复述核心规则，确认已生效
+1. 先跑上面这条命令。不写 -a 时，会自动识别本机已安装的助手。
+2. 只有这条命令不适用时，才改用其他方式。例如 WorkBuddy、千问办公、豆包电脑版，或你跑不了 npx。这时再下载 zip 并解压，或把整个技能目录（含 SKILL.md、references/、scripts/、assets/）放进技能目录；不确定位置就先问我。
+   仓库：https://github.com/qinjiangban/taiji-digital-minimalism
+   安装包：https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip
+   WorkBuddy 与 CodeBuddy 不是同一个产品，不要使用 -a workbuddy。把整个技能目录复制到 %USERPROFILE%\.workbuddy\skills\（Windows）或 ~/.workbuddy/skills/（macOS）。千问办公、豆包电脑版在应用内手动安装，不要猜路径。
+3. 读一遍 SKILL.md，用三句话复述核心规则，确认已生效。
 
 装好后，之后做界面、品牌、视频排版时默认按它执行。</pre>
     </div>
@@ -1226,7 +1229,7 @@
       <div class="step">
         <div class="n">03</div>
         <h3>装好</h3>
-        <p>它会自己下载、解压、确认生效。</p>
+        <p>它会先跑标准命令；不适用时再下载或手动拷贝，然后确认生效。</p>
       </div>
     </div>
 
