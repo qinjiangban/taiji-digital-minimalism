@@ -36,30 +36,81 @@
 
 ## 怎么用
 
-**命令安装** · 需要 Node.js 22.20+
+一条命令。不写 `-a` 会自动识别本机助手，需要 Node.js 22.20+：
 
 ```bash
 npx skills add qinjiangban/taiji-digital-minimalism
 ```
 
-不写 `-a` 时，会自动识别本机已安装的助手。`-g` 装到用户全局，`-a` 选择助手。指定多个助手：
+装到全局、并指定多个助手：
 
 ```bash
 npx skills add qinjiangban/taiji-digital-minimalism -g -a cursor -a codex -a openclaw -a codebuddy
 ```
 
-`--agent` 名称以 [官方列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) 为准（截至 2026-11-29）。和这里相关的有：Cursor `cursor`、Codex `codex`、OpenClaw / 龙虾 `openclaw`、CodeBuddy 腾讯云代码助手 `codebuddy`（全局 `~/.codebuddy/skills/`，项目 `.codebuddy/skills/`，[文档](https://www.codebuddy.cn/docs/cli/skills)）、Trae `trae`、Trae 国内版 `trae-cn`、Qoder `qoder`、Qoder 国内版 `qoder-cn`、通义灵码 Lingma `lingma`、Qwen Code `qwen-code`、Kimi Code CLI `kimi-code-cli`、MiniMax Code `minimax-code`、iFlow CLI `iflow-cli`、华为云 CodeArts Agent `codearts-agent`。
+<details>
+<summary><b>支持的助手</b> · 14 个 <code>-a</code> 取值</summary>
 
-WorkBuddy（腾讯桌面 AI 助手）和 CodeBuddy 不是同一个产品，不在官方 `npx skills` 列表里，不要使用 `-a workbuddy`。手动安装：把包含 `SKILL.md`、`references/`、`scripts/`、`assets/` 的整个技能目录复制到 `%USERPROFILE%\.workbuddy\skills\`（Windows）或 `~/.workbuddy/skills/`（macOS）；或在新对话里让它从 https://github.com/qinjiangban/taiji-digital-minimalism 安装。千问办公、豆包电脑版也不在该列表里，需要在应用内手动安装。
+<br />
 
-**一句话安装**
-打开[在线预览](https://qinjiangban.github.io/taiji-digital-minimalism/)，点「复制提示词」，把那段话发给能读写文件的助手。它会先执行 `npx skills add qinjiangban/taiji-digital-minimalism`（需要 Node.js 22.20+）。这条命令不适用时，再用 zip 或手动拷贝。
+| 助手 | `-a` | 助手 | `-a` |
+|---|---|---|---|
+| Cursor | `cursor` | Codex | `codex` |
+| OpenClaw / 龙虾 | `openclaw` | CodeBuddy 腾讯云代码助手 | `codebuddy` |
+| Trae | `trae` | Trae 国内版 | `trae-cn` |
+| Qoder | `qoder` | Qoder 国内版 | `qoder-cn` |
+| 通义灵码 | `lingma` | Qwen Code | `qwen-code` |
+| Kimi Code CLI | `kimi-code-cli` | MiniMax Code | `minimax-code` |
+| iFlow CLI | `iflow-cli` | 华为云 CodeArts Agent | `codearts-agent` |
 
-**命令不适用时**
-WorkBuddy、千问办公、豆包电脑版，或助手跑不了 npx：下载 zip，解压，把含 `SKILL.md`、`references/`、`scripts/`、`assets/` 的整个目录放进技能目录。不确定位置就先问。
+取值以 [官方列表](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) 为准（截至 2026-11-29）。`codebuddy` 装在 `~/.codebuddy/skills/` 或项目 `.codebuddy/skills/`，见 [文档](https://www.codebuddy.cn/docs/cli/skills)。
 
-**直接用**
-把 [`SKILL.md`](./SKILL.md) 的内容贴给任何模型，它就能按这套规范工作。
+助手不在这 14 个里也不用担心 —— 装不进去不算失败，把整个技能目录复制过去一样生效。
+
+</details>
+
+<details>
+<summary><b>命令跑不了</b> · WorkBuddy、千问办公、豆包</summary>
+
+<br />
+
+**WorkBuddy** 与 CodeBuddy 不是同一个产品，不在官方列表里，不要写 `-a workbuddy`。把整个技能目录复制到：
+
+| 系统 | 路径 |
+|---|---|
+| Windows | `%USERPROFILE%\.workbuddy\skills\` |
+| macOS | `~/.workbuddy/skills/` |
+
+千问办公、豆包电脑版在应用内手动安装，不要猜路径。下载 zip 解压后就是上面这个目录。
+
+目录里必须有 `SKILL.md`，否则助手不会认。放好后开新对话说一句「按太极规范做」，能答上来就是装好了。
+
+</details>
+
+<details>
+<summary><b>发给助手的一句话</b> · 不想自己动手时用</summary>
+
+<br />
+
+```text
+帮我安装一个设计规范技能。
+
+先跑这条命令（需要 Node.js 22.20+）：
+npx skills add qinjiangban/taiji-digital-minimalism
+
+只有命令跑不了时才换方式 —— 比如 WorkBuddy、千问办公、豆包电脑版，或本机没有 Node.js：
+· 下载 https://github.com/qinjiangban/taiji-digital-minimalism/releases/latest/download/taiji-digital-minimalism.zip 解压
+· 把整个技能目录（含 SKILL.md、references/、scripts/、assets/）放进技能目录
+· WorkBuddy 放 %USERPROFILE%\.workbuddy\skills\ 或 ~/.workbuddy/skills/，不要用 -a workbuddy（它不是 CodeBuddy）
+· 不确定位置就先问我，别猜
+
+装好后读一遍 SKILL.md，用三句话复述核心规则，确认已生效。
+之后做界面、品牌、视频排版时默认按它执行。
+```
+
+</details>
+
+**都不装也能用**：把 [`SKILL.md`](./SKILL.md) 贴给任何模型，它就能按这套规范工作。
 
 ## 五条硬指标
 
@@ -129,13 +180,15 @@ python scripts/taiji.py audit ./src --strict
 
 It ships a Field–Vessel–Signal build order, five design laws mapped to the Five Elements, eight component archetypes mapped to the trigrams, dual-mode design tokens, a shadcn/ui + Tailwind v4 implementation, and a 25-point review checklist.
 
-Install with the standard command first (Node.js 22.20+). The site prompt tells an assistant to run that command, and to use a zip or a manual copy only when the command does not apply.
+Install with one command (Node.js 22.20+):
 
 ```bash
 npx skills add qinjiangban/taiji-digital-minimalism
 ```
 
-Omit `-a` to auto-detect installed agents; `-g` installs user-globally and `-a` selects an agent. Names follow the [official agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). WorkBuddy is a different product from CodeBuddy, so copy its skill folder to `%USERPROFILE%\.workbuddy\skills\` or `~/.workbuddy/skills/`. 千问办公 and 豆包电脑版 need an in-app install. Paste `SKILL.md` into a model when you are not installing the skill.
+Omit `-a` to auto-detect installed agents; `-g` installs user-globally. Names follow the [official agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+WorkBuddy is not CodeBuddy and is not on that list — copy the skill folder to `%USERPROFILE%\.workbuddy\skills\` (Windows) or `~/.workbuddy/skills/` (macOS) instead. 千问办公 and 豆包电脑版 need an in-app install. When you are not installing the skill at all, paste `SKILL.md` into any model.
 
 ## 版本
 
