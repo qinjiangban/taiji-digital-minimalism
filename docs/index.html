@@ -99,7 +99,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px 0 16px;
+    padding: 0 10px 0 11px;
     border-radius: 999px;
     border: 1px solid var(--hair);
     background: var(--glass);
@@ -108,11 +108,29 @@
     z-index: 50;
     transition: background-color 320ms var(--ease), border-color 320ms var(--ease);
   }
-  .brand { display: flex; align-items: center; color: var(--ink2); transition: color 120ms var(--ease); }
-  .brand:hover { color: var(--ink1); }
-  .brand svg { width: 20px; height: 20px; display: block; }
+  .nav-l { display: flex; align-items: center; gap: 2px; }
   .nav-r { display: flex; align-items: center; gap: 6px; }
-  .nav a.link { font-size: 12px; color: var(--ink3); padding: 0 10px; transition: color 120ms var(--ease); }
+  .brand {
+    display: flex; align-items: center;
+    width: 34px; height: 34px;
+    justify-content: center;
+    border-radius: 999px;
+    color: var(--ink2);
+    transition: color 120ms var(--ease), background-color 120ms var(--ease);
+  }
+  .brand:hover { color: var(--ink1); background: var(--glass2); }
+  .brand svg { width: 20px; height: 20px; display: block; }
+  .nav a.link {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink3);
+    padding: 0 12px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    transition: color 120ms var(--ease);
+  }
   .nav a.link:hover { color: var(--ink1); }
 
   .gh {
@@ -160,43 +178,6 @@
     text-align: center;
     padding: 120px 0 80px;
     overflow: hidden;
-  }
-
-  .rings { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-  .rings i {
-    position: absolute;
-    border: 1px solid var(--hair);
-    border-radius: 999px;
-  }
-  .rings i:nth-child(1) { width: min(104vw, 1180px); aspect-ratio: 1; }
-  .rings i:nth-child(2) { width: min(82vw, 920px); aspect-ratio: 1; border-color: var(--hair-strong); }
-  .rings i:nth-child(3) { width: min(60vw, 680px); aspect-ratio: 1; }
-  .rings i:nth-child(4) { width: min(38vw, 430px); aspect-ratio: 1; border-color: var(--hair-strong); }
-  .rings i:nth-child(5) { width: min(16vw, 180px); aspect-ratio: 1; }
-
-  .glow {
-    position: absolute;
-    width: 760px; height: 760px;
-    border-radius: 999px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.055), transparent 62%);
-    filter: blur(10px);
-    transition: opacity 320ms var(--ease);
-  }
-  html.light .glow { background: radial-gradient(circle, rgba(18, 19, 22, 0.05), transparent 62%); }
-
-  .dot-live {
-    position: absolute;
-    width: 5px; height: 5px;
-    border-radius: 999px;
-    background: var(--ink2);
-    animation: breathe 4s ease-in-out infinite;
-  }
-  .dot-live.da { left: calc(50% + min(41vw, 460px) - 2.5px); top: 50%; }
-  .dot-live.db { left: calc(50% - min(41vw, 460px) - 2.5px); top: 50%; opacity: 0.4; animation: none; }
-
-  @keyframes breathe {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.1); }
   }
 
   .hero-inner {
@@ -730,7 +711,7 @@
   @media (max-width: 960px) {
     section { padding: 76px 0; }
     /* 链接已收成单字（品/色/字/器），四字总宽约 100px，任何宽度都放得下，不再隐藏 */
-    .nav a.link { padding: 0 8px; }
+    .nav a.link { padding: 0 10px; }
     .frame { overflow-x: auto; }
     .app { min-width: 760px; }
     .ramp { grid-template-columns: repeat(4, 1fr); height: auto; }
@@ -793,16 +774,18 @@
 <script>document.documentElement.classList.add("js");</script>
 
 <nav class="nav">
-  <a class="brand" href="#top" aria-label="回到顶部">
-    <svg viewBox="0 0 200 200" aria-hidden="true">
-      <path fill="currentColor" fill-rule="evenodd" d="M100,100 A44,44 0 0 0 100,12 A88,88 0 0 1 100,188 A44,44 0 0 1 100,100 Z M114.6,144 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z M114.6,56 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z"/>
-    </svg>
-  </a>
-  <div class="nav-r">
+  <div class="nav-l">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M100,100 A44,44 0 0 0 100,12 A88,88 0 0 1 100,188 A44,44 0 0 1 100,100 Z M114.6,144 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z M114.6,56 a14.6,14.6 0 1 0 -29.2,0 a14.6,14.6 0 1 0 29.2,0 Z"/>
+      </svg>
+    </a>
     <a class="link" href="#specimen">品</a>
     <a class="link" href="#color">色</a>
     <a class="link" href="#type">字</a>
     <a class="link" href="#parts">器</a>
+  </div>
+  <div class="nav-r">
     <button class="theme-toggle" id="themeToggle" aria-label="切换明暗模式" title="切换明暗（阴阳）">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -814,13 +797,6 @@
 </nav>
 
 <header class="hero">
-  <div class="rings" aria-hidden="true">
-    <i></i><i></i><i></i><i></i><i></i>
-    <span class="glow"></span>
-    <span class="dot-live da"></span>
-    <span class="dot-live db"></span>
-  </div>
-
   <div class="hero-inner">
     <div class="hero-say">
       <div class="kicker">TAIJI DIGITAL MINIMALISM</div>
