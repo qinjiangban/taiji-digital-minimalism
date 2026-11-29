@@ -5,8 +5,8 @@
 <h1 align="center">太极数字极简主义的设计哲学理念</h1>
 
 <p align="center">
-  以太极宇宙观为内核，以黑白灰毛玻璃为表层。<br />
-  用最少的元素，承载最大的系统感。
+  <b>用最少元素，构建最大系统。</b><br />
+  以太极宇宙观为内核，以黑白灰毛玻璃为表层。
 </p>
 
 <p align="center">
@@ -24,6 +24,20 @@
 
 ---
 
+## 为什么是黑白灰
+
+互联网五颜六色，这是典型的「阳」，信息向外爆发。
+
+到了 AI 时代，它开始越来越深、静、冷、隐藏、克制，这是「阴」。
+
+强的品牌，反而开始留白、沉默、降噪 —— 这也是一种「道」，大道至简。
+
+**0 和 1 构成了计算机，那么世界，也可以用阴阳来构建。**
+
+太极图只有黑白两色，却表达了对立、平衡、流动、系统、无限循环。这是人类最早的「信息压缩」设计：两个状态位，承载一整个宇宙模型。
+
+这套规范把这件事变成可执行的：不是把太极图贴上去，而是**让界面的结构本身符合太极**。产品品牌设计也有自己的气场和视觉风水。
+
 ## 它解决什么
 
 做设计时最常卡住的不是不会画，是说不清：
@@ -32,7 +46,9 @@
 - 同一个产品，官网、App、海报、视频为什么像四个团队做的
 - 改完之后，怎么判断是真的改好了
 
-这套规范把三件事变成可执行的：**判断有依据、跨介质有共同语言、交付有验收标准**。
+所以这套规范只做三件事：**判断有依据、跨介质有共同语言、交付有验收标准。**
+
+依据来自三处 —— 场·器·息的建造顺序、五行五律的可检验判据、八卦组件原型的角色共识。不靠「高级」「大气」「科技感」这类词，每一条都能落到具体数值。
 
 ## 怎么用
 
@@ -112,6 +128,18 @@ npx skills add qinjiangban/taiji-digital-minimalism
 
 **都不装也能用**：把 [`SKILL.md`](./SKILL.md) 贴给任何模型，它就能按这套规范工作。
 
+## 它长这样
+
+落地页上那五屏本身就是这套规范生成的 —— 不是效果图，是规范跑出来的结果：
+
+| 屏 | 内容 |
+|---|---|
+| 01 · 为什么是黑白灰 | 从外放到内收，立论 |
+| 02 · 它长这样 | 全系统演示，全部由这套规范生成 |
+| 03 · 黑白灰 | 无彩 · 七阶明度 |
+| 04 · 三档字重 | 300 / 400 / 500 |
+| 05 · 八件器 | 乾 坤 震 巽 坎 离 艮 兑 |
+
 ## 五条硬指标
 
 判断一个界面是否合规，先看这五个数：
@@ -123,6 +151,10 @@ npx skills add qinjiangban/taiji-digital-minimalism
 | 反相焦点面积 | ≤ 2% |
 | 首屏留白 | ≥ 40% |
 | 字重种类 | ≤ 3 |
+
+这五个数背后是五行五律 —— 水·藏（深度律）、木·生（生长律）、火·明（焦点律）、土·载（承载律）、金·断（克制律）。每条都带可检验的判据，例如「把界面转成灰度，层级仍应清晰可辨」「任意两个相邻间距之比 ≤ 2」。
+
+八个组件原型按卦位分角色，不按功能分类：乾为导航、坤为画布、震为主行动、巽为动效、坎为表单、离为状态点、艮为卡片、兑为浮层。这样命名，团队对层级才有共识。
 
 ## 里面有什么
 
@@ -178,8 +210,11 @@ certutil -hashfile taiji-digital-minimalism.zip SHA256   # Windows
 `dist/` 下的包**不是发布物**，是本地复现 CI 的产物，用来确认「推上去之后云端会打出什么样的包」。规则只有一处，写在 [`scripts/pack.py`](./scripts/pack.py) 里，CI 与本机跑的是同一支命令：
 
 ```bash
-python scripts/pack.py                                              # → dist/taiji-digital-minimalism.zip + dist/SHA256SUMS.txt
-python scripts/pack.py --check dist/taiji-digital-minimalism.zip     # 验收：清单 / 顶层目录 / 包内版本 / 哈希
+# 出包到 dist/，同时生成 SHA256SUMS.txt
+python scripts/pack.py
+
+# 验收：清单 / 顶层目录 / 包内版本 / 哈希
+python scripts/pack.py --check dist/taiji-digital-minimalism.zip
 ```
 
 同一份源码反复打包，字节与 SHA256 完全一致 —— 文本一律折成 LF（Windows 工作区是 CRLF，不折就会和云端差出一串 `\r`），时间戳、权限、压缩级别都写死。所以本地包的哈希可以和云端 `SHA256SUMS.txt` 直接对，对得上就说明云端的包正是当前源码打的。
@@ -188,22 +223,23 @@ python scripts/pack.py --check dist/taiji-digital-minimalism.zip     # 验收：
 
 ## 三个命令
 
-装上之后，这三条能直接用在你的项目里：
+装上之后，这三条能直接用在你的项目里。只用 Python 标准库，不联网：
 
 ```bash
-# 生成双模 token，并输出对比度报告
 python scripts/taiji.py tokens --out tokens.css
-
-# 校验任意前景 / 背景的对比度
 python scripts/taiji.py contrast --fg "#A3A3A0" --bg "#08090A"
-
-# 扫描项目违规：出现色相 / 非法圆角 / 700+ 字重
 python scripts/taiji.py audit ./src --strict
 ```
+
+第一条生成双模 token 并输出对比度报告；第二条校验任意前景/背景的对比度；第三条扫描项目违规 —— 色相、非法圆角、700+ 字重都会被点出来。
 
 ## English
 
 **Taiji Digital Minimalism** — a design philosophy and system rooted in the Taiji worldview, expressed through monochrome frosted glass.
+
+> **Build the largest system with the fewest elements.**
+
+The monochrome palette is not a style choice but a reading of the times: the open, saturated web was *yang* — information bursting outward. The AI era is *yin* — deeper, quieter, colder, more restrained. Strong brands now answer with silence and negative space. Two states, one universe: the oldest compression format there is.
 
 It ships a Field–Vessel–Signal build order, five design laws mapped to the Five Elements, eight component archetypes mapped to the trigrams, dual-mode design tokens, a shadcn/ui + Tailwind v4 implementation, and a 25-point review checklist.
 
@@ -219,5 +255,6 @@ WorkBuddy is not CodeBuddy and is not on that list — copy the skill folder to 
 
 ## 版本
 
-所有版本在 [Releases](https://github.com/qinjiangban/taiji-digital-minimalism/releases)。
-下载链接始终指向最新版，长期可用，不用 bookmark 具体版本。
+当前 **2.0.7**。所有版本在 [Releases](https://github.com/qinjiangban/taiji-digital-minimalism/releases)，下载链接始终指向最新版，长期可用，不用 bookmark 具体版本。
+
+版本号只有一个来源：`SKILL.md` frontmatter 的 `version`。发版由 CI 完成，打包规则也只有一处（`scripts/pack.py`）。

@@ -584,7 +584,7 @@ def cmd_audit(args: argparse.Namespace) -> int:
     if not issues and not warnings:
         print("  ✓ 未发现违规。")
 
-    print("\n参考：references/07-review.md 二十项检查")
+    print("\n参考：references/07-review.md 二十五项检查")
 
     if args.strict and issues:
         return 1
